@@ -1,0 +1,85 @@
+:root {
+  color-scheme: dark;
+  --ink: #0b1418;
+  --mint: #6ef2c4;
+  --text: #f3f8f7;
+  --soft: #b4c6c9;
+  --line: #293b40;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  color: var(--text);
+  background: var(--ink);
+  line-height: 1.6;
+}
+* { box-sizing: border-box }
+body, h1, h2, p { margin: 0 }
+a { color: var(--mint); text-underline-offset: .2em; overflow-wrap: anywhere }
+a:hover { color: white }
+:focus-visible { outline: 3px solid #ff7668; outline-offset: 5px }
+.wrap { width: min(1100px, 88%); margin-inline: auto }
+header, .brand, nav, footer { display: flex; align-items: center }
+header, footer { justify-content: space-between; gap: 12px; flex-wrap: wrap }
+header { padding-block: 25px; border-bottom: 1px solid var(--line) }
+.brand, nav a, footer a, .button { text-decoration: none }
+.brand { gap: 10px; font-weight: 720; font-size: 1.35rem; letter-spacing: -.04em; color: white }
+.brand img { border-radius: 24% }
+nav { gap: clamp(16px, 3vw, 34px); font-size: .97rem }
+nav a, footer a { color: var(--soft) }
+nav a[aria-current] { color: var(--mint); font-weight: 600 }
+.hero {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: 32px;
+  padding: 42px 0 0;
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+.hero > :first-child { padding-bottom: 42px }
+.eyebrow { font-size: .8rem; font-weight: 650; letter-spacing: .145em; text-transform: uppercase; color: var(--mint) }
+h1 { font-size: clamp(3.4rem, 6.4vw, 5.5rem); letter-spacing: -.024em; line-height: 1.02; margin: 20px 0 }
+h1 span { color: var(--mint); display: block }
+.intro { color: var(--soft); font-size: 1.2rem; max-width: 24em; line-height: 1.55 }
+.button { margin-top: 30px; background: var(--mint); color: var(--ink); padding: 12px 23px; display: inline-flex; gap: 20px; align-items: center; border-radius: 40px; font-weight: 650 }
+.button:hover { background: white; color: var(--ink) }
+.device {
+  height: 494px; padding-top: 26px; display: flex; justify-content: center; align-items: flex-start;
+  background: radial-gradient(ellipse at 50% 65%, #246858 0%, #11332e 40%, transparent 71%);
+}
+.device img { width: min(288px, 92%); height: auto; border-radius: 42px; border: 5px solid #34484c; box-shadow: 0 0 0 1px #618686, 0 14px 45px #0006 }
+.help { display: grid; grid-template-columns: 1.9fr 1fr; gap: 8%; align-items: start; padding: 68px 0 80px }
+h2 { letter-spacing: -.012em; font-size: 1.5rem; line-height: 1.25 }
+section h2 { margin-bottom: 22px; font-size: 1.95rem }
+details { border-bottom: 1px solid var(--line) }
+summary { font-size: 1.08rem; font-weight: 550; list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 18px 0 }
+summary::-webkit-details-marker { display: none }
+summary::after { content: "+"; color: var(--mint); font-size: 1.4rem; font-weight: 400 }
+details[open] summary::after { content: "−" }
+details p { padding: 0 32px 24px 0; color: var(--soft) }
+aside { background: #152328; padding: clamp(20px, 3vw, 32px); border-radius: 22px }
+aside p { color: var(--soft); margin-block: 14px 20px }
+.policy { display: block; margin-top: 24px; border-top: 1px solid #34484c; padding-top: 18px; text-decoration: none }
+footer { padding: 30px 0 44px; border-top: 1px solid var(--line); font-size: .925rem }
+article { width: min(700px,88%); margin: clamp(40px, 7vw, 86px) auto }
+article h1 { font-size: clamp(2.7rem, 6.2vw, 4.5rem) }
+.date { color: var(--soft); border-bottom: 1px solid var(--line); padding-bottom: 32px }
+article h2 { margin: 36px 0 10px }
+article p:not(.eyebrow, .date) { font-size: 1.1rem; line-height: 1.75; color: #cedcdc; margin-bottom: 12px }
+.back { display: inline-block; margin-top: 32px }
+@media (max-width: 760px) {
+  header { padding-block: 16px }
+  .brand { font-size: 1.14rem; gap: 7px }
+  .brand img { width: 32px; height: 32px }
+  nav { font-size: .88rem; gap: 13px }
+  .hero, .help { grid-template-columns: 1fr; gap: 22px }
+  .hero > :first-child { padding-bottom: 0 }
+  .hero { padding-top: 34px }
+  .hero h1 { margin: 16px 0 }
+  .intro { font-size: 1.06rem }
+  .device { height: 407px; padding-top: 15px }
+  .device img { width: 243px; border-radius: 35px }
+  .help { padding: 40px 0; gap: 40px }
+  section h2 { font-size: 1.65rem; margin-bottom: 12px }
+  .button { margin-top: 22px }
+  article p:not(.eyebrow, .date), summary { font-size: 1.02rem }
+  article h2 { font-size: 1.3rem }
+}
