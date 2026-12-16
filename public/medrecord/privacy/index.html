@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy policy · MedRecord by Innovative 360</title>
+  <meta name="description" content="Innovative 360 makes MedRecord, a visit documentation app for physical therapists and chiropractors. MedRecord has no accounts and no sign-in, and it makes no network requests of its own. Patient details, recordings, transcripts and notes stay on your iPhone or iPad. Innovative 360 does not receive, collect, sell or share any of this information. The app has no analytics, advertising, tracking or third-party code.">
+  <meta name="theme-color" content="#0e1b21">
+  <link rel="canonical" href="https://innovative360ai.com/medrecord/privacy/">
+  <link rel="icon" type="image/png" href="/medrecord/icon.png">
+  <link rel="stylesheet" href="/medrecord/style.css">
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="/medrecord/"><img width="40" height="40" src="/medrecord/icon.png" alt="">MedRecord</a>
+    <nav aria-label="MedRecord"><a href="/medrecord/">Support</a> <a href="/medrecord/privacy/" aria-current="page">Privacy</a></nav>
+  </header>
+  <main>
+  <article>
+    <p class="eyebrow">MedRecord &nbsp; / &nbsp; Innovative 360</p>
+    <h1>Privacy policy</h1>
+    <p class="date">Effective December 16, 2026</p>
+    <h2>Patient information stays on your device</h2><p>Innovative 360 makes MedRecord, a visit documentation app for physical therapists and chiropractors. MedRecord has no accounts and no sign-in, and it makes no network requests of its own. Patient details, recordings, transcripts and notes stay on your iPhone or iPad. Innovative 360 does not receive, collect, sell or share any of this information. The app has no analytics, advertising, tracking or third-party code.</p><h2>What MedRecord stores</h2><p>The app stores what you enter or record: patient details such as name, date of birth, contact details and insurance, intake answers, consent signatures, outcome scores, visit recordings, transcripts, notes, diagnoses, billing codes and charges, and your clinic settings. It uses this information only to run visits, draft and sign notes, and prepare the note and claim worksheet you hand off to your practice’s system.</p><h2>Transcription and note drafting on the device</h2><p>MedRecord transcribes recordings with Apple’s Speech framework, using on-device recognition only. It drafts notes with Apple Intelligence through Apple’s Foundation Models framework, which runs on the device. Recordings, transcripts and notes are not sent to Apple, Innovative 360 or anyone else for transcription or drafting. The first time you transcribe, iOS may download Apple’s speech model for your language. That download does not include your recordings.</p><h2>How records are protected</h2><p>Records are protected by iOS Data Protection and are encrypted with your device passcode while the device is locked. A recording in progress stays writable while the device is locked, so a visit can be recorded with the screen off. Without a device passcode, iOS cannot encrypt the records, and MedRecord warns you. By default, opening MedRecord requires Face ID or your passcode. You can change this in Settings.</p><h2>Removing information</h2><p>By default, a visit’s recording is deleted when its note is signed. You can change this in Settings. Settings can also remove transcripts, and optionally older note text, a set number of days after a note is handed off to your practice’s system. You can delete an unsigned visit from the patient’s page. Deleting MedRecord deletes all of its records from the device.</p><h2>Device backups</h2><p>Recordings are excluded from device backups. The rest of MedRecord’s records, including patient details, transcripts and notes, are included in your own backups of the device, on a computer or in iCloud Backup if you use it. Those backups are kept by you or by Apple under your Apple Account, not by Innovative 360. If your practice’s policies do not allow patient information in these backups, exclude MedRecord from iCloud Backup in your device’s iCloud settings and protect any computer backups.</p><h2>Information you choose to share</h2><p>MedRecord sends nothing on its own. When you copy a note or share a note PDF or claim worksheet, it goes only where you choose, such as your practice’s EHR, Files or billing staff. The destination’s own terms and privacy practices then apply. Note text copied from the hand-off screen is not shared with your other devices through Universal Clipboard and clears from the clipboard after two minutes.</p><h2>A documentation tool, not a medical device</h2><p>MedRecord helps clinicians document visits. It is not a medical device and does not diagnose, treat or give clinical advice. Drafted notes can contain mistakes. The app highlights statements it could not find in the transcript, and the clinician reviews, edits and signs every note. You and your practice remain responsible for patient consent to recording and for keeping the legal record in your practice’s system.</p><h2>Changes to this policy</h2><p>If this policy changes, we will update this page and its effective date. If a future version of MedRecord collects or sends any information, we will update this policy before that version is released.</p><h2>Contact</h2><p>For questions about this policy, email our support team. Please do not include patient information in your message.</p>
+    <div id="contact"><button type="button" class="reveal" hidden>Show support email</button>
+      <noscript>Enable JavaScript to show our email address.</noscript></div>
+    <a class="back" href="/medrecord/">← MedRecord support</a>
+  </article></main>
+  <footer class="wrap"><a href="/">© 2026 Innovative 360</a><a href="#contact">Contact support</a></footer>
+  <script>
+    const button = document.querySelector('.reveal');
+    button.hidden = false;
+    button.addEventListener('click', event => {
+      if (!event.isTrusted) return;
+      const address = [String.fromCharCode(97, 112, 112, 115), 'innovative360ai.com'].join('@');
+      const link = document.createElement('a');
+      link.textContent = address;
+      link.href = 'mailto:' + address;
+      button.replaceWith(link);
+      link.focus();
+    });
+  </script>
+</body>
+</html>

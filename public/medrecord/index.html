@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support · MedRecord by Innovative 360</title>
+  <meta name="description" content="Get help with MedRecord for iPhone and iPad: on-device transcription, note drafting with Apple Intelligence, and handing notes off to your EHR.">
+  <meta name="theme-color" content="#0e1b21">
+  <link rel="canonical" href="https://innovative360ai.com/medrecord/">
+  <link rel="icon" type="image/png" href="/medrecord/icon.png">
+  <link rel="stylesheet" href="/medrecord/style.css">
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="/medrecord/"><img width="40" height="40" src="/medrecord/icon.png" alt="">MedRecord</a>
+    <nav aria-label="MedRecord"><a href="/medrecord/" aria-current="page">Support</a> <a href="/medrecord/privacy/">Privacy</a></nav>
+  </header>
+  <main>
+  <div class="hero wrap">
+    <div>
+      <p class="eyebrow">Innovative 360 &nbsp; / &nbsp; iPhone and iPad</p>
+      <h1>MedRecord <span>support</span></h1>
+      <p class="intro">Record a visit, transcribe it and draft the note on your device, then hand it off to your practice’s EHR.</p>
+      <a class="button" href="#help">Find an answer <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="device"><img class="mark" src="/medrecord/icon.png" alt="MedRecord app icon" width="520" height="520"></div>
+  </div>
+  <div class="help wrap" id="help">
+    <section><h2>Common questions</h2><details><summary>Do I need an account?</summary><p>No. MedRecord has no accounts or sign-in. Patients, visits and notes are kept on your iPhone or iPad, for one clinician per device.</p></details><details><summary>What do I need?</summary><p>An iPhone or iPad with iOS or iPadOS 26 or later. Recording needs microphone access and transcription needs speech recognition access. MedRecord transcribes US English. Drafting notes needs a device that supports Apple Intelligence, with Apple Intelligence turned on.</p></details><details><summary>Why can’t MedRecord draft my note?</summary><p>Turn on Apple Intelligence in the Settings app and let its model finish downloading, then try again. On a device without Apple Intelligence you can still record, transcribe and write the note by hand.</p></details><details><summary>Does recording continue when the screen locks?</summary><p>Yes. A visit keeps recording while the device is locked. MedRecord starts recording only after you record the patient’s consent for that visit.</p></details><details><summary>Why does the draft show highlighted sentences?</summary><p>MedRecord compares the factual parts of the draft with the transcript, intake and previous plan. Sentences with words or numbers it could not find are highlighted. Edit each one or mark it accurate before you sign.</p></details><details><summary>How do I get the note into our EHR?</summary><p>After signing, open Hand off. Copy the whole note or each part into your EHR’s fields, or share the note PDF and claim worksheet with billing staff. Then mark the visit handed off.</p></details><details><summary>How do I remove patient information?</summary><p>Recordings are deleted when a note is signed unless you change that in Settings. Settings can also remove transcripts and older note text after hand-off. Deleting the app removes all of its records from the device. Copies in device backups and in your EHR are kept separately.</p></details><details><summary>Can I move my records to a new device?</summary><p>Restoring a backup of your iPhone or iPad brings MedRecord’s records to the new device. Recordings are not included in backups.</p></details><details><summary>Is MedRecord a medical device?</summary><p>No. MedRecord is a documentation tool for clinicians. It does not diagnose or treat. You review, edit and sign every note, and your practice’s EHR keeps the legal record.</p></details></section>
+    <aside id="contact">
+      <h2>Contact support</h2>
+      <p>Include your device model, iOS version and MedRecord version. Never include patient names, recordings or other patient information.</p>
+      <button type="button" class="reveal" hidden>Show support email</button>
+      <noscript>Enable JavaScript to show our email address.</noscript>
+      <a class="policy" href="/medrecord/privacy/">Read the privacy policy →</a>
+      <p class="terms">Use of MedRecord is governed by <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple’s standard license agreement</a>.</p>
+    </aside>
+  </div></main>
+  <footer class="wrap"><a href="/">© 2026 Innovative 360</a><a href="#contact">Contact support</a></footer>
+  <script>
+    const button = document.querySelector('.reveal');
+    button.hidden = false;
+    button.addEventListener('click', event => {
+      if (!event.isTrusted) return;
+      const address = [String.fromCharCode(97, 112, 112, 115), 'innovative360ai.com'].join('@');
+      const link = document.createElement('a');
+      link.textContent = address;
+      link.href = 'mailto:' + address;
+      button.replaceWith(link);
+      link.focus();
+    });
+  </script>
+</body>
+</html>
