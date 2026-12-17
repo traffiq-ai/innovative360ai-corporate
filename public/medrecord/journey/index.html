@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it works · MedRecord by Innovative 360</title>
+<meta name="description" content="A visual patient journey for MedRecord, an iPhone and iPad app for physical therapy and chiropractic visits. A swim-lane map follows one visit from scheduling, intake and consent through recording, on-device note drafting, coding, signing and hand-off to the practice's own EHR, with real app screenshots for each step. Similar to a service blueprint or product explainer.">
+<link rel="canonical" href="https://innovative360ai.com/medrecord/journey/">
+<link rel="icon" type="image/png" href="/medrecord/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8f1fa);--soft:light-dark(#4a5d75,#a9bcd0);
+--sky:light-dark(#4fb3e8,#123a5c);--skyink:light-dark(#10223a,#e8f1fa);--pale:light-dark(#eaf6fd,#10243a);
+--org:#ff7a1a;--line:light-dark(#d5e6f2,#24405e);--cell:light-dark(#ffffff,#0e2034)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,system-ui,sans-serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px);max-width:17em}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:14px}
+h3{font-size:19px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:66ch}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--sky);color:var(--skyink)}
+.brand{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;}.brand .home{display:flex;align-items:center;gap:10px;text-decoration:none}.brand .links{display:flex;gap:18px;margin-left:auto;font:500 16px Inter,sans-serif}.brand .links a{padding:10px 0;text-decoration:none}.brand{font:600 18px Outfit,sans-serif;margin-bottom:28px}
+.mark{width:30px;height:30px;border-radius:8px;background:var(--ink);display:grid;place-items:center}
+:root .mark svg{display:block}
+.lede{font-size:clamp(17px,1.6vw,19px);max-width:60ch;margin:16px 0 30px}
+
+/* journey map */
+.map{display:grid;grid-template-columns:8.5em repeat(7,minmax(0,1fr));grid-template-rows:auto repeat(3,auto);grid-auto-flow:column;gap:8px;background:var(--bg);color:var(--ink);border-radius:20px;padding:16px}
+.stage{display:contents}
+.hd{display:flex;align-items:center;gap:8px;font:600 15px/1.2 Outfit,sans-serif;padding:6px 2px 4px}
+.num{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:13px}
+.c{font-size:13.5px;line-height:1.4;padding:10px;border-radius:12px;background:var(--pale)}
+.c.app{background:var(--ink);color:var(--bg)}
+.c.app b{color:var(--org)}
+.c.none{background:transparent;border:1px dashed var(--line)}
+.lab{font:600 14px/1.25 Outfit,sans-serif;display:flex;align-items:center;padding-right:4px}
+.lab.app{color:var(--org)}
+.loop{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:15px}
+.loop svg{flex:none}
+@media(max-width:1080px){
+ .map{display:block;padding:12px}
+ .stage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:12px 0;border-top:1px solid var(--line)}
+ .stage:nth-child(2){border-top:0;padding-top:0}
+ .stage.labels{display:none}
+ .hd{grid-column:1/-1}
+ .c::before{content:attr(data-l);display:block;font:600 12.5px Outfit,sans-serif;opacity:.75;margin-bottom:2px}
+}
+@media(max-width:600px){.stage{grid-template-columns:minmax(0,1fr)}.c.none{display:none}}
+
+/* stage sections */
+nav.scroll{overflow-x:auto;display:flex;gap:8px;padding-block:14px;white-space:nowrap}
+nav.scroll a{flex:none;text-decoration:none;font-size:14px;padding:10px 14px;border-radius:999px;background:var(--pale)}
+nav.scroll a:focus-visible,a:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.step{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:clamp(24px,5vw,72px);align-items:center;padding-block:clamp(32px,5vw,56px);border-top:1px solid var(--line)}
+.step:nth-of-type(even){grid-template-columns:280px minmax(0,1fr)}
+.step:nth-of-type(even) .phone{order:-1}
+.kick{display:flex;align-items:center;gap:10px;font:600 15px Outfit,sans-serif;color:var(--soft);margin-bottom:10px}
+ul.pts{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
+ul.pts li{padding-left:22px;position:relative;max-width:62ch}
+ul.pts li::before{content:"";position:absolute;left:0;top:.5em;width:10px;height:10px;border-radius:50%;background:var(--org)}
+.note{font-size:14px;color:var(--soft);margin-top:14px}
+@media(max-width:760px){.step,.step:nth-of-type(even){grid-template-columns:minmax(0,1fr)}.step:nth-of-type(even) .phone{order:0}.phone{margin:0 auto}}
+
+/* phone frame */
+.phone{width:270px;padding:9px;border-radius:46px;background:#11161d;box-shadow:0 1px 0 #3a4452 inset,0 24px 40px -20px rgba(16,34,58,.45)}
+.phone img{display:block;width:100%;height:auto;border-radius:38px}
+
+/* privacy + fit bands */
+.dark{background:var(--ink);color:var(--bg)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px;margin-top:28px}
+.fact strong{display:block;font:600 22px/1.15 Outfit,sans-serif;margin-bottom:6px;color:var(--org)}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(24px,4vw,56px);margin-top:24px}
+.split ul{margin:8px 0 0;padding-left:20px}
+.split li{margin-bottom:8px}
+.pale{background:var(--pale)}
+footer{font-size:14px;color:var(--soft)}
+footer p{max-width:90ch}
+</style>
+</head>
+<body>
+
+<header class="band">
+<div class="wrap">
+ <div class="brand"><a href="/medrecord/" class="home"><img class="mark" src="/medrecord/icon.png" width="30" height="30" alt="">MedRecord</a><span class="links"><a href="/medrecord/">Support</a><a href="/medrecord/privacy/">Privacy</a></span></div>
+ <h1>One patient visit, from the schedule to your billing team</h1>
+ <p class="lede">MedRecord records a physical therapy or chiropractic visit on iPhone or iPad, writes the note on the device, and hands a signed note and coded charges to the system your practice already uses.</p>
+
+ <div class="map" role="table" aria-label="Patient journey through one visit">
+  <div class="stage labels">
+   <div class="hd"></div>
+   <div class="lab">Patient</div>
+   <div class="lab app">Clinician in MedRecord</div>
+   <div class="lab">Your practice system</div>
+  </div>
+  <div class="stage">
+   <div class="hd"><span class="num">1</span>Schedule</div>
+   <div class="c" data-l="Patient">Books a visit or a course of care</div>
+   <div class="c app" data-l="In MedRecord">Visit lands on the day, week or month view; <b>a repeating series</b> comes from the plan of care</div>
+   <div class="c" data-l="Practice system">Front desk keeps booking and reminders as usual</div>
+  </div>
+  <div class="stage">
+   <div class="hd"><span class="num">2</span>Check in</div>
+   <div class="c" data-l="Patient">Fills in intake on the iPad, rates pain and function, signs consent to record</div>
+   <div class="c app" data-l="In MedRecord"><b>Flags red-flag answers</b>; scores NPRS, ODI, NDI and PSFS</div>
+   <div class="c none"></div>
+  </div>
+  <div class="stage">
+   <div class="hd"><span class="num">3</span>Treat</div>
+   <div class="c" data-l="Patient">Talks with the clinician as usual: no typing, no screen between them</div>
+   <div class="c app" data-l="In MedRecord"><b>Records the session</b>, even with the screen locked and no internet</div>
+   <div class="c none"></div>
+  </div>
+  <div class="stage">
+   <div class="hd"><span class="num">4</span>Draft</div>
+   <div class="c none"></div>
+   <div class="c app" data-l="In MedRecord">Transcribes and <b>drafts the SOAP note</b> or evaluation on the device; flags anything not said</div>
+   <div class="c none"></div>
+  </div>
+  <div class="stage">
+   <div class="hd"><span class="num">5</span>Code</div>
+   <div class="c" data-l="Patient">Can be told what they will likely owe</div>
+   <div class="c app" data-l="In MedRecord">Maps treatment minutes to CPT codes; <b>the 8-minute rule sets units</b>; Medicare checks</div>
+   <div class="c none"></div>
+  </div>
+  <div class="stage">
+   <div class="hd"><span class="num">6</span>Sign</div>
+   <div class="c none"></div>
+   <div class="c app" data-l="In MedRecord">Clinician reviews and signs; <b>the note locks</b> and the recording is deleted</div>
+   <div class="c none"></div>
+  </div>
+  <div class="stage">
+   <div class="hd"><span class="num">7</span>Hand off</div>
+   <div class="c none"></div>
+   <div class="c app" data-l="In MedRecord">Copies the note into the EHR field by field, or shares <b>a billing packet</b></div>
+   <div class="c" data-l="Practice system">EHR keeps the legal record; billing staff file the claim</div>
+  </div>
+ </div>
+ <div class="loop"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M28 12a11 11 0 1 0 2 9"/><path d="M29 5v7h-7"/></svg><span><strong>Next visit</strong> starts from the last plan, with progress reports and plan-of-care certifications tracked for Medicare.</span></div>
+</div>
+</header>
+
+<main class="band" style="padding-top:0">
+<div class="wrap">
+ <nav class="scroll" aria-label="Steps">
+  <a href="#schedule">1 Schedule</a><a href="#check-in">2 Check in</a><a href="#treat">3 Treat</a><a href="#draft">4 Draft</a><a href="#code">5 Code</a><a href="#sign">6 Sign</a><a href="#hand-off">7 Hand off</a><a href="#next-visit">8 Next visit</a><a href="#privacy">Privacy</a><a href="#fit">Your systems</a>
+ </nav>
+ <p class="note" style="margin-top:0">Screens are from the app, showing its built-in fictional sample patients.</p>
+
+ <section class="step" id="schedule">
+  <div>
+   <div class="kick"><span class="num">1</span>Schedule</div>
+   <h2>The day's visits are on one screen, and a course of care books in one step</h2>
+   <p>The clinician sees each patient's visits as a day, week or month calendar. Rows show the time and visit type, so it's clear who is due for an evaluation and who for a daily note.</p>
+   <ul class="pts">
+    <li><strong>Repeating visits from the plan of care.</strong> "Twice a week for six weeks" becomes Monday and Thursday visits, listed date by date before anything is booked.</li>
+    <li><strong>Move visits by dragging</strong>, in 15-minute steps or to another day, with Undo. Double-booking shows an overlap warning.</li>
+    <li><strong>For Medicare patients</strong>, the series form says how many visits fall after the plan's certification ends.</li>
+    <li><strong>Notes waiting for signature or hand-off</strong> sit under the day, so none slip through.</li>
+   </ul>
+  </div>
+  <div class="phone"><img src="shots/1-schedule.jpg" width="600" height="1298" alt="Schedule tab, day view: Maria Lopez initial evaluation at 9 AM and James Carter at 2 PM" loading="lazy"></div>
+ </section>
+
+ <section class="step" id="check-in">
+  <div>
+   <div class="kick"><span class="num">2</span>Check in</div>
+   <h2>The patient fills in intake and consent before the session starts</h2>
+   <p>Hand the patient the iPad in the waiting room. What they enter goes straight into the visit, so the clinician doesn't retype it.</p>
+   <ul class="pts">
+    <li><strong>Intake questionnaire:</strong> main concern, pain at its best and worst, health history and goals.</li>
+    <li><strong>Red-flag screen:</strong> answers such as new bowel or bladder changes are flagged, prompting the clinician to screen further before treatment.</li>
+    <li><strong>Outcome measures</strong> NPRS, ODI, NDI and PSFS, scored automatically and tracked from visit to visit.</li>
+    <li><strong>Consent to record</strong>, signed on screen or noted as verbal.</li>
+   </ul>
+  </div>
+  <div class="phone"><img src="shots/2-intake.jpg" width="600" height="1298" alt="Intake form: main concern, onset, pain at its best and worst" loading="lazy"></div>
+ </section>
+
+ <section class="step" id="treat">
+  <div>
+   <div class="kick"><span class="num">3</span>Treat</div>
+   <h2>The clinician treats; the iPhone listens</h2>
+   <p>Start recording and put the phone down. The session is captured in full, so the clinician can face the patient instead of a keyboard.</p>
+   <ul class="pts">
+    <li><strong>Keeps recording with the screen locked</strong> or while switching to another app.</li>
+    <li><strong>No internet needed.</strong> The audio is stored encrypted on the device and never uploaded.</li>
+    <li><strong>Today's pain rating</strong> and last visit's plan are at hand during the session.</li>
+   </ul>
+  </div>
+  <div class="phone"><img src="shots/3-record.jpg" width="600" height="1298" alt="Recording screen for Maria Lopez with consent recorded and a Start recording button" loading="lazy"></div>
+ </section>
+
+ <section class="step" id="draft">
+  <div>
+   <div class="kick"><span class="num">4</span>Draft</div>
+   <h2>The note is written on the device, and anything not said is flagged</h2>
+   <p>After the session the recording is transcribed and turned into a draft: a SOAP daily note, or an initial evaluation with plan of care. Both run on the iPhone or iPad with Apple's on-device speech and language models.</p>
+   <ul class="pts">
+    <li><strong>Timestamped transcript</strong> to check what was actually said.</li>
+    <li><strong>Draft built on what came before:</strong> intake answers, diagnoses and last visit's plan.</li>
+    <li><strong>A check against invented findings.</strong> Each factual sentence is compared with the transcript and intake. Sentences with numbers or findings nobody said are highlighted, and the note can't be signed until the clinician edits each one or marks it accurate.</li>
+   </ul>
+  </div>
+  <div class="phone"><img src="shots/4-draft.jpg" width="600" height="1298" alt="Drafted initial evaluation with 4 statements to review, unheard words highlighted" loading="lazy"></div>
+ </section>
+
+ <section class="step" id="code">
+  <div>
+   <div class="kick"><span class="num">5</span>Code</div>
+   <h2>Minutes become codes and units by the rules, not by guesswork</h2>
+   <p>Treatments in the session come back with their minutes. MedRecord maps them to CPT codes and works out billable units; the clinician adjusts anything before signing.</p>
+   <ul class="pts">
+    <li><strong>CMS 8-minute rule</strong>, or per-service units where a payer uses them.</li>
+    <li><strong>ICD-10 diagnoses</strong> and CPT/HCPCS codes from built-in catalogs.</li>
+    <li><strong>Your fee schedule</strong> and each payer's allowed amounts, so the visit shows the expected payment and an estimate of what the patient owes.</li>
+    <li><strong>Medicare checks:</strong> KX modifier past the yearly therapy threshold, progress reports due every 10 treatment days, and plan-of-care certification deadlines.</li>
+   </ul>
+  </div>
+  <div class="phone"><img src="shots/5-code.jpg" width="600" height="1298" alt="Diagnoses and billing: ICD-10 codes and CPT 97140 and 97110 with minutes, units and fees" loading="lazy"></div>
+ </section>
+
+ <section class="step" id="sign">
+  <div>
+   <div class="kick"><span class="num">6</span>Sign</div>
+   <h2>Signing locks the note; corrections become dated addenda</h2>
+   <p>The clinician stays the author: nothing is final until they review the note and sign it.</p>
+   <ul class="pts">
+    <li><strong>Locked after signing.</strong> Later changes are added as addenda, so the original stays intact.</li>
+    <li><strong>The recording is deleted after signing</strong> by default, leaving the note and transcript.</li>
+    <li><strong>Exports</strong> a visit-note PDF and a claim worksheet keyed to CMS-1500 boxes.</li>
+   </ul>
+  </div>
+  <div class="phone"><img src="shots/6-sign.jpg" width="600" height="1298" alt="Signed daily note with Add addendum, hand-off and export options" loading="lazy"></div>
+ </section>
+
+ <section class="step" id="hand-off">
+  <div>
+   <div class="kick"><span class="num">7</span>Hand off</div>
+   <h2>The signed note goes into the EHR your practice already uses</h2>
+   <p>MedRecord doesn't replace your practice management system or EHR. It hands over what they need, and the record and the claim stay there.</p>
+   <ul class="pts">
+    <li><strong>Copy into the EHR</strong>: the whole note, or one part at a time (history, S/O/A/P, goals, plan of care, exercises, diagnoses, services) for EHRs with separate fields. The clipboard stays on this device and clears after two minutes.</li>
+    <li><strong>Billing packet</strong>: the note PDF and claim worksheet, topped with notes for billing staff (KX, certifications, progress reports, estimated patient share).</li>
+    <li><strong>Mark handed off</strong>, and how. Addenda written afterwards put the visit back on the list.</li>
+    <li><strong>Less on the phone over time:</strong> optionally remove transcripts and note text 7, 30 or 90 days after hand-off.</li>
+   </ul>
+  </div>
+  <div class="phone"><img src="shots/7-handoff.jpg" width="600" height="1298" alt="Hand off screen with copy buttons for each part of the note" loading="lazy"></div>
+ </section>
+
+ <section class="step" id="next-visit">
+  <div>
+   <div class="kick"><span class="num">8</span>Next visit</div>
+   <h2>Every follow-up starts from the last plan, with Medicare deadlines in view</h2>
+   <p>The patient's page keeps the course of care in one place, so the next visit picks up where the last one ended.</p>
+   <ul class="pts">
+    <li><strong>Outcome scores over time</strong>, such as a neck disability score falling from 48% to 28%.</li>
+    <li><strong>Progress reports</strong> flagged when due, at least every 10 treatment days for Medicare patients.</li>
+    <li><strong>Plan-of-care certification</strong> with a countdown to recertification.</li>
+    <li><strong>KX threshold</strong> progress for the year, so the modifier is added on time.</li>
+   </ul>
+  </div>
+  <div class="phone"><img src="shots/8-next.jpg" width="600" height="1298" alt="Patient page: progress report due today, plan certified through Dec 29, NDI improved from 48% to 28%" loading="lazy"></div>
+ </section>
+
+</div>
+</main>
+
+<section class="band dark" id="privacy">
+<div class="wrap">
+ <h2>Patient information stays on the clinician's device</h2>
+ <p>MedRecord has no server and no account. Recording, transcription and drafting all happen on the iPhone or iPad.</p>
+ <div class="facts">
+  <div class="fact"><strong>Audio never leaves the device</strong>Speech is transcribed on the device, offline, and the recording is deleted after signing.</div>
+  <div class="fact"><strong>On-device drafting</strong>Notes are drafted by Apple's on-device language model. No patient text goes to an outside AI service.</div>
+  <div class="fact"><strong>Locked and encrypted</strong>Face ID or passcode to open, iOS data protection at rest, and a privacy cover in the app switcher.</div>
+  <div class="fact"><strong>No data collected</strong>No analytics, no tracking, no sign-in. The practice decides what goes into its own systems.</div>
+ </div>
+</div>
+</section>
+
+<section class="band pale" id="fit">
+<div class="wrap">
+ <h2>MedRecord covers the visit; your practice system keeps the back office</h2>
+ <div class="split">
+  <div><h3>MedRecord does</h3><ul>
+   <li>Intake, red-flag screen, consent and outcome measures</li>
+   <li>Session recording and on-device transcription</li>
+   <li>SOAP notes, evaluations, plans of care, progress reports</li>
+   <li>CPT and ICD-10 coding, 8-minute rule, fee schedules, patient cost estimates</li>
+   <li>Medicare KX threshold, progress-report and certification tracking</li>
+   <li>The clinician's own calendar and repeating visits</li>
+  </ul></div>
+  <div><h3>Your practice system keeps</h3><ul>
+   <li>The legal medical record</li>
+   <li>Front-desk scheduling and reminders</li>
+   <li>Eligibility checks and claim submission</li>
+   <li>Payments and billing follow-up</li>
+  </ul>
+  <p class="note">Today the hand-off is by copy and shared PDF, with no integration to set up. Importing the schedule from your system isn't available yet.</p></div>
+ </div>
+</div>
+</section>
+
+<footer class="band">
+<div class="wrap">
+ <p><strong>Requirements:</strong> iPhone or iPad with iOS 26 or later. Note drafting needs a device that supports Apple Intelligence, with it turned on. One clinician per device.</p>
+ <p>MedRecord is a documentation aid: the clinician reviews, edits and signs every note and code. CPT is a registered trademark of the American Medical Association. The claim worksheet is keyed to CMS-1500 boxes; it is not the official form or an electronic claim.</p>
+ <p>Support and privacy policy: <a href="/medrecord/">MedRecord support</a> · <a href="/medrecord/privacy/">Privacy policy</a> · <a href="/">© 2026 Innovative 360</a></p>
+</div>
+</footer>
+</body>
+</html>
