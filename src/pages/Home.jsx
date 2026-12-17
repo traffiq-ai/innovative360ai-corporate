@@ -44,7 +44,7 @@ function AppPreview() {
   return (
     <figure className="preview" aria-label="Featured apps">
       <div className="preview-stage">
-        <img className="loop" src="/images/studio-loop.webp" width="1254" height="1254" fetchPriority="high" alt="" />
+        <img className="loop" src="/images/studio-loop.webp" width="1254" height="1254" fetchpriority="high" alt="" />
         <Device project={project} key={project.id} featured />
       </div>
       <figcaption>
