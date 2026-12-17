@@ -3,36 +3,110 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Support · EffortArc by Innovative 360</title>
-  <meta name="description" content="Get help with EffortArc for iPhone, including heart rate sensors, Apple Health, GPS and workout backups.">
+  <title>3.0 features and support · EffortArc by Innovative 360</title>
+  <meta name="description" content="Explore EffortArc 3.0 for iPhone and Apple Watch. Record without a monitor, try guided workouts with Pro, and get help with Apple Health, GPS and sensors.">
   <meta name="theme-color" content="#0b1418">
   <link rel="canonical" href="https://innovative360ai.com/effortarc/">
   <link rel="icon" type="image/png" href="/effortarc/icon.png">
-  <link rel="stylesheet" href="/effortarc/style.css">
+  <link rel="stylesheet" href="/effortarc/style.css?v=3.0">
 </head>
 <body>
   <header class="wrap">
     <a class="brand" href="/effortarc/"><img width="40" height="40" src="/effortarc/icon.png" alt="">EffortArc</a>
-    <nav aria-label="EffortArc"><a href="/effortarc/" aria-current="page">Support</a> <a href="/effortarc/privacy/">Privacy</a> <a href="/effortarc/terms/">Terms</a></nav>
+    <nav aria-label="EffortArc"><a href="/effortarc/#features">Features</a> <a href="/effortarc/#help">Support</a> <a href="/effortarc/privacy/">Privacy</a> <a href="/effortarc/terms/">Terms</a></nav>
   </header>
   <main>
   <div class="hero wrap">
     <div>
-      <p class="eyebrow">Innovative 360 &nbsp; / &nbsp; iPhone</p>
-      <h1>EffortArc <span>support</span></h1>
-      <p class="intro">Connect your heart rate sensor, log strength sets and review your workouts on iPhone.</p>
-      <a class="button" href="#help">Find an answer <span aria-hidden="true">↓</span></a>
+      <p class="eyebrow">EffortArc 3.0 &nbsp; / &nbsp; iPhone + Apple Watch</p>
+      <h1>Plan your week.<span>Follow each move.</span></h1>
+      <p class="intro">Start a workout with just your iPhone. Add live heart rate when you want it, or follow a guided routine with the animated coach in EffortArc Pro.</p>
+      <div class="actions">
+        <a class="button" href="https://apps.apple.com/app/id6847435543">View on App Store <span aria-hidden="true">↗</span></a>
+        <a class="preview" href="/effortarc/coach.mp4"><span class="play" aria-hidden="true"></span>Preview <span>0:28</span></a>
+      </div>
     </div>
-    <div class="device"><img src="/effortarc/workout.png" alt="Running workout with a heart rate graph and time spent in five zones" width="667" height="1450"></div>
+    <div class="devices">
+      <img class="phone" src="/effortarc/guide.png" alt="EffortArc Pro demonstrating plank shoulder taps during a timed core workout" width="563" height="1220">
+      <div class="watch"><img src="/effortarc/watch.png" alt="Apple Watch showing live heart rate in zone three, calories and distance" width="416" height="496"></div>
+    </div>
   </div>
+  <dialog aria-label="EffortArc Pro workout coach preview">
+    <form method="dialog"><button aria-label="Close preview" autofocus>×</button></form>
+    <video controls playsinline preload="none" aria-label="28-second preview of guided exercises, training levels and avatar choices, with music">
+      <source src="/effortarc/coach.mp4" type="video/mp4">
+      <a href="/effortarc/coach.mp4">Open the workout preview</a>
+    </video>
+  </dialog>
+  <script>
+    const preview = document.querySelector('dialog');
+    const movie = preview.querySelector('video');
+    if (preview.showModal) {
+      document.querySelector('.preview').addEventListener('click', event => {
+        event.preventDefault();
+        preview.showModal();
+        movie.play().catch(() => { /* Native playback controls remain available. */ });
+      });
+      preview.addEventListener('close', () => movie.pause());
+      preview.addEventListener('click', event => {
+        if (event.target === preview) preview.close();
+      });
+    }
+  </script>
+  <section class="features wrap" id="features">
+    <h2>What’s new in 3.0</h2>
+    <div class="screen fallback" aria-hidden="true"><img src="/effortarc/workout.png" loading="lazy" alt=""></div>
+    <details name="tour" open>
+        <summary><span>Hiking with GPS</span></summary>
+        <p>See distance, pace and elevation gain on the trail. Add a heart rate sensor for live readings and time in each zone. Open History after your hike to review the route, climb and descent.
+          <a class="screen-link" href="/effortarc/hiking.png" aria-label="View screenshot for Hiking with GPS">View screenshot ↗</a>
+        </p>
+        <div class="screen"><img loading="lazy" src="/effortarc/hiking.png" alt="A hike showing heart rate, time in five zones, pace and elevation gain"></div>
+      </details><details name="tour">
+        <summary><span>Workout coach<small>Pro</small></span></summary>
+        <p>Plan one to seven days a week for home or the gym. Choose your level, equipment and avatar. Follow animated demonstrations with optional spoken cues. Set your own rounds, work intervals and rest times.
+          <a class="screen-link" href="/effortarc/plan.png" aria-label="View screenshot for Workout coach">View screenshot ↗</a>
+        </p>
+        <div class="screen"><img loading="lazy" src="/effortarc/plan.png" alt="A weekly plan with an advanced bodyweight core workout ready to preview"></div>
+      </details><details name="tour">
+        <summary><span>Strength training</span></summary>
+        <p>Log sets, reps and weight, then run a rest timer between sets. Connect a sensor to see a 30-minute heart rate chart and time in five zones without leaving the set screen.
+          <a class="screen-link" href="/effortarc/strength.png" aria-label="View screenshot for Strength training">View screenshot ↗</a>
+        </p>
+        <div class="screen"><img loading="lazy" src="/effortarc/strength.png" alt="A strength session with set entry, a rest timer and a heart rate chart"></div>
+      </details><details name="tour">
+        <summary><span>Concept2 rowing<small>Pro</small></span></summary>
+        <p>Connect a PM5 over Bluetooth to see your pace per 500 meters, distance, stroke rate and watts. Pair a heart rate source separately to see your pulse alongside your rowing metrics. You can time a row for free.
+          <a class="screen-link" href="/effortarc/rowing.png" aria-label="View screenshot for Concept2 rowing">View screenshot ↗</a>
+        </p>
+        <div class="screen"><img loading="lazy" src="/effortarc/rowing.png" alt="A rowing workout with PM5 metrics and live heart rate from AirPods Pro 3"></div>
+      </details><details name="tour">
+        <summary><span>Apple Watch and Health</span></summary>
+        <p>Record on your wrist, then import workouts from Apple Health into History on iPhone. Choose which Health metrics to display on Home, from daily steps to weight and walking and running distance.
+          <a class="screen-link" href="/effortarc/home.png" aria-label="View screenshot for Apple Watch and Health">View screenshot ↗</a>
+        </p>
+        <div class="screen"><img loading="lazy" src="/effortarc/home.png" alt="Compact Home cards showing weight, distance, steps, energy and heart rate"></div>
+      </details><details name="tour">
+        <summary><span>Readiness, Vitals and Trends<small>Pro</small></span></summary>
+        <p>See how sleep, resting heart rate and recent training contribute to your daily readiness. Compare vitals and longer-term trends with your own history when enough Apple Health data is available.
+          <a class="screen-link" href="/effortarc/daily.png" aria-label="View screenshot for Readiness, Vitals and Trends">View screenshot ↗</a>
+        </p>
+        <div class="screen"><img loading="lazy" src="/effortarc/daily.png" alt="An expanded readiness score with the factors behind it"></div>
+      </details>
+  </section>
   <div class="help wrap" id="help">
-    <section><h2>Common questions</h2><details><summary>Do I need an account?</summary><p>No. EffortArc has no accounts or sign-in. Record and save as many workouts as you like on this iPhone. EffortArc Pro purchases belong to your Apple Account, and iCloud sync uses your iCloud account.</p></details><details><summary>What do I need to record a workout?</summary><p>Use an iPhone with iOS 17 or later and a Bluetooth sensor that supports the standard Heart Rate Service. AirPods Pro 3 workouts require iOS 26 or later and Apple Health. You can review your history without a connected sensor.</p></details><details><summary>How do I connect a heart rate sensor?</summary><p>Wake your strap or armband. On a compatible watch, turn on Bluetooth heart rate broadcasting. In Record, choose Bluetooth, tap Connect sensor and allow access. Choose your device and wait for a live reading.</p></details><details><summary>What if my device is missing?</summary><p>Tap Scan again or turn on Show other devices. Select only a device you recognize. EffortArc checks for standard Bluetooth heart rate updates. Wearables that only send data to their own app cannot connect this way.</p></details><details><summary>Why am I waiting for an AirPods reading?</summary><p>Check the fit and connection, then turn on Heart Rate in your AirPods settings. In Record, select AirPods Pro 3 and start a workout. In Health, allow EffortArc to read heart rate and workouts and write workouts. If the first reading times out, check these settings and try again.</p></details><details><summary>How do I record a route?</summary><p>Choose Walking, Running or Cycling in Record, turn on Track GPS route and allow precise location while using the app. Tracking begins with the first pulse, pauses with the workout and stops when you finish.</p></details><details><summary>Can I move my workouts to a new iPhone?</summary><p>In Profile, open Backup and restore and tap Save backup to Files. Keep the unencrypted JSON file on a private external drive. On the new phone, use Choose backup, review the list and tap Restore backup. CSV files cannot restore workouts.</p></details><details><summary>How do I delete a workout?</summary><p>Open the workout in History, scroll down and tap Delete from this iPhone. Remove any copies in Apple Health and exported files separately.</p></details></section>
+    <section>
+      <h2>Common questions</h2>
+      <p class="version">Check your version in Profile → About EffortArc. Version 2.7 requires a heart rate source. Version 3.0 lets you record without one.</p>
+      <details><summary>Do I need an account?</summary><p>No. EffortArc has no accounts or sign-in. Record and save as many workouts as you like on this iPhone. EffortArc Pro purchases belong to your Apple Account, and iCloud sync uses your iCloud account.</p></details><details><summary>What do I need to record a workout?</summary><p>On an iPhone with iOS 17 or later, open Record, choose No monitor and an activity, then tap Start workout. To include heart rate, choose a Bluetooth sensor that supports the standard Heart Rate Service, or AirPods Pro 3 with iOS 26 or later and Apple Health.</p></details><details><summary>How do I build a plan with Workout coach?</summary><p>With EffortArc Pro, open Record → Workout coach before starting a session. Choose Beginner, Intermediate or Advanced and set up Home or Gym. In Goals, adjust your weekly schedule, cardio and strength sessions, and an optional yoga, stability or reformer Pilates practice. View the week or month, or open Workouts for a single session.</p></details><details><summary>Can I change my avatar or use my own equipment?</summary><p>Tap Avatar in Workout coach to pick Kai, Nova, Man, Woman or Robot. Tap the level and location row to change your equipment. Home and Gym have separate lists for items such as dumbbells, a barbell, a kettlebell, TRX straps, an exercise ball or a Pilates reformer. Leave the list empty for bodyweight exercises.</p></details><details><summary>Can I ride and row on the same day?</summary><p>Yes. In the coach’s training setup, select both Stationary bike and Rowing machine under Cardio. Turn on “Do on the same day”. Each activity saves separately in History. Leave the switch off to rotate activities. Stationary bike covers spin and Peloton bikes. You can also choose treadmill, outdoor runs, walks, rides, hikes or cardio circuits.</p></details><details><summary>How do I change the exercises, rounds or rest?</summary><p>In Workout coach, open Workouts and choose a routine such as Core, Push, Pull, Legs or a 7- or 9-minute cardio circuit. In Preview, select compatible equipment and set Timing &amp; rounds for 1–10 rounds. You can skip a rest or add 15 seconds. Use Goals to set defaults for future sessions.</p></details><details><summary>Do I need Apple Intelligence for the coach?</summary><p>No. Every Pro member can use the built-in planner and exercise demonstrations. On supported iPhones with Apple Intelligence available on iOS 26 or later, Use on-device AI can personalize the order of routines. Turn it off in Goals to use the built-in order.</p></details><details><summary>How do I connect a heart rate sensor?</summary><p>Wake your strap or armband. On a compatible watch, turn on Bluetooth heart rate broadcasting. In Record, choose Bluetooth, tap Connect sensor and allow access. Choose your device and wait for a live reading.</p></details><details><summary>What if my device is missing?</summary><p>Tap Scan again or turn on Show other devices. Select only a device you recognize. EffortArc checks for standard Bluetooth heart rate updates. Wearables that only send data to their own app cannot connect this way.</p></details><details><summary>Why am I waiting for an AirPods reading?</summary><p>Check the fit and connection, then turn on Heart Rate in your AirPods settings. In Record, select AirPods Pro 3 and start a workout. In Health, allow EffortArc to read heart rate and workouts and write workouts. If the first reading times out, check these settings and try again.</p></details><details><summary>How do I record a route?</summary><p>Choose Walking, Hiking, Running or Cycling in Record, turn on Track GPS route and allow precise location while using the app. Tracking begins when recording starts, pauses with the workout and stops when you finish. Hiking also shows elevation gain when reliable GPS altitude is available. A heart rate monitor is optional.</p></details><details><summary>How do I bring in Apple Watch workouts?</summary><p>On your watch, choose an activity in EffortArc and allow the Health permissions you want to use. After you save the session, open Profile on iPhone, turn on Import workouts and allow access to workouts and heart rate in Apple Health. Find your imported sessions in History.</p></details><details><summary>What does EffortArc Pro include?</summary><p>Recording, History, Progress, Apple Health export and manual backups are free. Pro adds Workout coach, Concept2 PM5 pairing, iCloud sync, Readiness, Vitals, Trends, long-term insights and strength progress. Choose a monthly or yearly subscription or a lifetime purchase in Profile → EffortArc Pro. Use Restore purchases with the same Apple Account.</p></details><details><summary>Can I move my workouts to a new iPhone?</summary><p>In Profile, open Backup and restore and tap Save backup to Files. Store the unencrypted JSON file somewhere private. Update EffortArc on both phones before restoring workouts from 3.0. On the new phone, use Choose backup, review the list and tap Restore backup. CSV files cannot restore workouts.</p></details><details><summary>How do I delete a workout?</summary><p>Open the workout in History and tap Delete from this iPhone. With iCloud sync on, Delete workout also removes the synced copies from iCloud and your other iPhones. Remove copies in Apple Health and exported files separately.</p></details>
+    </section>
     <aside id="contact">
       <h2>Contact support</h2>
-      <p>Include your iPhone model, iOS version and the app version shown in Profile. Leave out health data and GPS coordinates.</p>
+      <p>Include your device model, software version and the EffortArc version shown in Profile. Leave out health data and GPS coordinates.</p>
       <button type="button" class="reveal" hidden>Show support email</button>
       <noscript>Enable JavaScript to show our email address, or open Profile in EffortArc and scroll to About EffortArc.</noscript>
       <a class="policy" href="/effortarc/privacy/">Read the privacy policy →</a>
+      <a class="policy" href="/effortarc/terms/">Read the terms of use →</a>
     </aside>
   </div></main>
   <footer class="wrap"><a href="/">© 2026 Innovative 360</a><a href="#contact">Contact support</a></footer>

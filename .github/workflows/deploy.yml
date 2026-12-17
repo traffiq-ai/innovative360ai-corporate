@@ -66,16 +66,20 @@ jobs:
             --delete \
             --cache-control "max-age=31536000,public" \
             --exclude "index.html" \
-            --exclude "*.json"
+            --exclude "*.json" \
+            --exclude "effortarc/*.html" \
+            --exclude "effortarc/style.css"
 
           # Deploy index.html with no-cache
           aws s3 cp dist/index.html s3://${{ env.S3_BUCKET }}/index.html \
             --cache-control "no-cache,no-store,must-revalidate"
 
-          # Deploy JSON files with no-cache
+          # Revalidate JSON and EffortArc pages, including support, privacy and terms.
           aws s3 sync dist/ s3://${{ env.S3_BUCKET }}/ \
             --exclude "*" \
             --include "*.json" \
+            --include "effortarc/*.html" \
+            --include "effortarc/style.css" \
             --cache-control "no-cache,no-store,must-revalidate"
 
       - name: Invalidate CloudFront cache
