@@ -1,3 +1,4 @@
+import ProtectedEmail from '../components/ProtectedEmail'
 import React from 'react'
 import './SmsTerms.css'
 
@@ -59,7 +60,7 @@ export default function SmsTerms() {
             </p>
             <ul>
               <li>Replying <strong>STOP</strong>, <strong>END</strong>, <strong>CANCEL</strong>, <strong>UNSUBSCRIBE</strong>, or <strong>QUIT</strong> to any message</li>
-              <li>Contacting us at <a href="mailto:contact@innovative360ai.com">contact@innovative360ai.com</a></li>
+              <li>Contacting us by email. <ProtectedEmail /></li>
               <li>Calling us at +1-415-532-2679</li>
             </ul>
             <p>
@@ -72,7 +73,7 @@ export default function SmsTerms() {
             </p>
             <ul>
               <li>Reply <strong>HELP</strong> to any message to receive assistance</li>
-              <li>Email us at <a href="mailto:contact@innovative360ai.com">contact@innovative360ai.com</a></li>
+              <li>Email us. <ProtectedEmail /></li>
               <li>Call us at +1-415-532-2679</li>
             </ul>
 
@@ -119,7 +120,7 @@ export default function SmsTerms() {
             <h2>Contact Information</h2>
             <p>
               <strong>Innovative 360 AI</strong><br />
-              Email: <a href="mailto:contact@innovative360ai.com">contact@innovative360ai.com</a><br />
+              Email: <ProtectedEmail /><br />
               Phone: +1-415-532-2679<br />
               Website: <a href="https://innovative360ai.com">https://innovative360ai.com</a>
             </p>

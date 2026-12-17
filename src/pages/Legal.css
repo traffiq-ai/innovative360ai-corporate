@@ -1,10 +1,6 @@
-.legal-container {
-  padding-top: 70px;
-}
-
 /* Hero Section */
 .legal-hero {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: var(--ink);
   padding: 60px 20px;
   text-align: center;
 }
@@ -58,7 +54,7 @@
 .legal-section h2 {
   font-size: 24px;
   font-weight: 700;
-  color: #1a1a2e;
+  color: var(--ink);
   margin: 0 0 20px;
   padding-top: 16px;
 }
@@ -90,7 +86,7 @@
 }
 
 .legal-section li strong {
-  color: #1a1a2e;
+  color: var(--ink);
 }
 
 .contact-info {
@@ -119,7 +115,7 @@
 .toc h3 {
   font-size: 16px;
   font-weight: 600;
-  color: #1a1a2e;
+  color: var(--ink);
   margin: 0 0 16px;
 }
 
@@ -135,7 +131,7 @@
 
 .toc a {
   font-size: 14px;
-  color: #667eea;
+  color: var(--button);
   transition: opacity 0.2s;
 }
 
@@ -161,3 +157,7 @@
     font-size: 16px;
   }
 }
+
+.legal-content, .sms-terms-content { overflow-wrap: anywhere }
+
+.show-email { color: var(--button); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere }

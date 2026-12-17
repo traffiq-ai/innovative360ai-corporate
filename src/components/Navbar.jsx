@@ -1,76 +1,57 @@
-import React, { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
+import Arrow from './Arrow'
 import './Navbar.css'
 
+export const navLinks = [
+  { path: '/#services', label: 'Services' },
+  { path: '/#work', label: 'Our work' },
+  { path: '/#process', label: 'Process' },
+  { path: '/about', label: 'About' },
+]
+
+export function Brand() {
+  return (
+    <Link className="brand" to="/">
+      <img src="/favicon.svg?v=2" width="40" height="40" alt="" />
+      Innovative 360 AI
+    </Link>
+  )
+}
+
 export default function Navbar() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [open, setOpen] = useState(false)
+  const toggle = useRef(null)
   const location = useLocation()
+  useEffect(() => setOpen(false), [location])
 
-  const navLinks = [
-    { path: '/', label: 'Home' },
-    { path: '/about', label: 'About' },
-    { path: '/products', label: 'Products' },
-    { path: '/contact', label: 'Contact' },
-  ]
-
-  const isActive = (path) => {
-    if (path === '/') return location.pathname === '/'
-    return location.pathname.startsWith(path)
+  function handleEscape(event) {
+    if (open && event.key === 'Escape') {
+      setOpen(false)
+      toggle.current.focus()
+    }
   }
 
   return (
-    <nav className="navbar">
-      <div className="navbar-container">
-        <Link to="/" className="navbar-brand">
-          <span className="brand-icon">360</span>
-          <span className="brand-text">Innovative 360 AI</span>
-        </Link>
-
-        <div className={`navbar-links ${mobileMenuOpen ? 'open' : ''}`}>
-          {navLinks.map(link => (
-            <Link
-              key={link.path}
-              to={link.path}
-              className={`nav-link ${isActive(link.path) ? 'active' : ''}`}
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              {link.label}
-            </Link>
-          ))}
-        </div>
-
-        <div className="navbar-actions">
-          <a
-            href="https://ai-schedule.innovative360ai.com/login"
-            className="nav-link login-link"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Login
-          </a>
-          <a
-            href="https://ai-schedule.innovative360ai.com/register"
-            className="btn btn-primary btn-small"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Get Started
-          </a>
-        </div>
-
-        <button
-          className="mobile-menu-btn"
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          aria-label="Toggle menu"
-        >
-          <span className={`hamburger ${mobileMenuOpen ? 'open' : ''}`}></span>
+    <header className="site-header" onKeyDown={handleEscape}
+      onBlur={event => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false)
+      }}
+    >
+      <div className="navbar container">
+        <Brand />
+        <button className="menu-toggle" ref={toggle} type="button" aria-controls="navigation"
+          aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(!open)}>
+          <span /><span />
         </button>
+        <nav id="navigation" aria-label="Main" className={open ? 'is-open' : ''}>
+          {navLinks.map(({ path, label }) => (
+            <Link key={path} to={path} onClick={() => setOpen(false)}
+              aria-current={location.pathname === path ? 'page' : undefined}>{label}</Link>
+          ))}
+        </nav>
+        <Link to="/contact" className="btn">Let’s talk <Arrow /></Link>
       </div>
-
-      {/* Mobile menu overlay */}
-      {mobileMenuOpen && (
-        <div className="mobile-overlay" onClick={() => setMobileMenuOpen(false)} />
-      )}
-    </nav>
+    </header>
   )
 }

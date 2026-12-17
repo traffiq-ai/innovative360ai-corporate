@@ -1,109 +1,38 @@
-# Innovative 360 AI - Corporate Website
+# Innovative 360 AI
 
-Corporate website for Innovative 360 AI, showcasing our suite of AI-powered business solutions.
+[Innovative 360 AI](https://www.innovative360ai.com/) offers custom mobile and web app development, AI integration, and interface design. The corporate site uses React 18, React Router 7, Vite 7, and plain CSS.
 
-## Live Site
+## Local development
 
-- **Production:** https://www.innovative360ai.com
+Use Node 22.12 or later on the Node 22 release line. Install the locked dependencies and run the site locally.
 
-## Technology Stack
-
-- React 18
-- React Router v7
-- Vite 5
-- Pure CSS (no frameworks)
-
-## Development
-
-```bash
-# Install dependencies
-npm install
-
-# Start development server
+```sh
+npm ci
 npm run dev
-
-# Build for production
-npm run build
-
-# Preview production build
-npm run preview
 ```
 
-## Project Structure
-
-```
-corporate-site/
-├── public/
-│   └── favicon.svg
-├── src/
-│   ├── components/
-│   │   ├── Navbar.jsx/css
-│   │   └── Footer.jsx/css
-│   ├── pages/
-│   │   ├── Home.jsx/css
-│   │   ├── About.jsx/css
-│   │   ├── Products.jsx/css
-│   │   ├── Contact.jsx/css
-│   │   ├── Privacy.jsx
-│   │   ├── Terms.jsx
-│   │   └── Legal.css
-│   ├── App.jsx
-│   ├── main.jsx
-│   └── styles.css
-├── index.html
-├── package.json
-└── vite.config.js
-```
+Run `npm run build` for the production build and email exposure check, then `npm run preview` to check the result.
 
 ## Pages
 
-| Route | Page | Description |
-|-------|------|-------------|
-| `/` | Home | Landing page with hero, products, testimonials |
-| `/about` | About Us | Company story, values, team |
-| `/products` | Products | Multi-product showcase |
-| `/contact` | Contact | Contact form, FAQ |
-| `/privacy` | Privacy Policy | Legal privacy policy |
-| `/terms` | Terms of Service | Legal terms |
-| `/sms-terms` | SMS Terms | SMS/A2P 10DLC compliance terms |
-| `/careers` | Careers | Coming soon |
-| `/press` | Press | Coming soon |
-| `/cookies` | Cookie Policy | Coming soon |
+| Route | Content |
+|---|---|
+| `/` | Featured app previews, services, selected work, project process |
+| `/about` | Studio and approach |
+| `/contact` | Project brief, email draft and copy options |
+| `/work/effortarc`, `/work/medrecord` | Project examples and app support links |
+| `/products` | Redirect to the portfolio at `/#work` |
+| `/privacy`, `/terms`, `/sms-terms` | Existing corporate policies |
+| `/effortarc/`, `/medrecord/` | Standalone app pages with their own privacy, support, and product resources |
+
+## Maintaining the site
+
+Edit the homepage in `src/pages/Home.jsx`. The two project pages share their content and screenshots with the homepage through `src/pages/Products.jsx`. Keep links to the standalone pages in `public/effortarc` and `public/medrecord` as ordinary browser links with trailing slashes.
+
+Use `src/components/ProtectedEmail.jsx` for corporate addresses. The contact form prepares a draft in the visitor’s email client or copies the brief for webmail. The visitor sends the message. See [implementation notes](docs/implementation-status.md) for the limits of the address protection.
 
 ## Deployment
 
-**Automated CI/CD:** All deployments happen automatically via GitHub Actions when pushing to `main` branch.
+Pushing to `main` triggers the Build and Deploy workflow. GitHub Actions builds the site, syncs `dist/` to the corporate S3 bucket in us-west-2 and invalidates CloudFront when the distribution ID is configured. Both the apex and www domains use the same distribution. Its custom 404 response serves the React entry point.
 
-- ✅ Build process runs on every push
-- ✅ Automated deployment to S3
-- ✅ CloudFront cache invalidation
-- ✅ Production URL: https://www.innovative360ai.com
-
-### AWS Infrastructure Required
-
-1. **S3 Bucket:** `www.innovative360ai.com`
-   - Static website hosting enabled
-   - Public access configured
-
-2. **CloudFront Distribution:**
-   - Origin: S3 bucket
-   - SSL certificate from ACM
-   - Custom error response for SPA routing (404 → /index.html)
-
-3. **Route53 DNS:**
-   - `innovative360ai.com` → CloudFront
-   - `www.innovative360ai.com` → CloudFront
-
-4. **ACM Certificate:**
-   - Covers both root and www domains
-
-## Related Projects
-
-- **AI Voice Scheduling App:** https://ai-schedule.innovative360ai.com
-- **API Backend:** Lambda + API Gateway
-
-## Brand Assets
-
-- **Primary Gradient:** `#667eea` → `#764ba2`
-- **Font:** Inter (system fallback)
-- **Logo:** "360" icon with gradient background
+The sync removes files that are missing from the build. Include the latest app support assets from `main` in every release. The separate scheduling app and CRM subdomains have their own deployments.

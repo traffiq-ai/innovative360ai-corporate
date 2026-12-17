@@ -1,3 +1,4 @@
+import ProtectedEmail from '../components/ProtectedEmail'
 import React from 'react'
 import './Legal.css'
 
@@ -200,7 +201,7 @@ export default function Terms() {
             </p>
             <div className="contact-info">
               <p><strong>Innovative 360 AI</strong></p>
-              <p>Email: legal@innovative360ai.com</p>
+              <p>Email: <ProtectedEmail inbox="legal" /></p>
               <p>Address: Los Angeles, California</p>
             </div>
           </div>

@@ -1,238 +1,110 @@
-import React from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import Arrow from '../components/Arrow'
+import Products, { Device, projects } from './Products'
 import './Home.css'
 
-const PhoneIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/>
-    <path d="M14.5 2a7.5 7.5 0 017.5 7.5" opacity="0.5"/>
-    <path d="M14.5 6a3.5 3.5 0 013.5 3.5" opacity="0.7"/>
-  </svg>
-)
-
-const CalendarIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-    <line x1="16" y1="2" x2="16" y2="6"/>
-    <line x1="8" y1="2" x2="8" y2="6"/>
-    <line x1="3" y1="10" x2="21" y2="10"/>
-    <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01" strokeWidth="2"/>
-  </svg>
-)
-
-const AutomationIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-    <circle cx="12" cy="12" r="3"/>
-    <path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/>
-    <circle cx="12" cy="12" r="8" opacity="0.3" strokeDasharray="4 2"/>
-  </svg>
-)
-
-const products = [
+const services = [
   {
-    icon: <PhoneIcon />,
-    title: 'AI Voice Scheduling',
-    description: 'Never miss a booking again. Our AI assistant answers calls 24/7, schedules appointments, and syncs with your calendar.',
-    link: '/products',
-    cta: 'Learn More'
+    name: 'Mobile apps',
+    icon: <><rect x="10" y="3" width="20" height="34" rx="5" /><path d="M17 32h6" /></>,
+    copy: 'Native and cross-platform apps for iOS and Android, from prototype to store release.',
   },
   {
-    icon: <CalendarIcon />,
-    title: 'Smart Calendar Integration',
-    description: 'Seamlessly connects with Google Calendar and Microsoft Outlook. Real-time availability, zero double-bookings.',
-    link: '/products',
-    cta: 'Learn More'
+    name: 'Web apps',
+    icon: <><rect x="3" y="6" width="34" height="28" rx="4" /><path d="M3 14h34M9 10h.2M14 10h.2M17 20l-4 4 4 4M23 20l4 4-4 4" /></>,
+    copy: 'Customer portals, dashboards, and internal tools that connect to the systems you use.',
   },
   {
-    icon: <AutomationIcon />,
-    title: 'Business Automation',
-    description: 'From email confirmations to SMS reminders, automate your entire customer communication workflow.',
-    link: '/products',
-    cta: 'Learn More'
+    name: 'AI integration',
+    icon: <path d="M17 6c1.8 10.5 4.5 13.2 15 15-10.5 1.8-13.2 4.5-15 15-1.8-10.5-4.5-13.2-15-15 10.5-1.8 13.2-4.5 15-15ZM32 2v10M27 7h10M32 29v7M28.5 32.5h7" />,
+    copy: 'Transcription, search, and drafting tools that put your team in control of the final result.',
+  },
+  {
+    name: 'UI/UX design',
+    icon: <><path d="M20 3 2 13l18 10 18-10L20 3ZM3 21l17 9 17-9M3 28l17 9 17-9" /></>,
+    copy: 'Interactive prototypes and interface design so you can test key tasks before development.',
+  },
+]
+
+const process = [
+  ['Define the first release', 'We walk through the task your customer or team needs to complete. Together we choose the features that belong in the first release and agree on a scope, timeline, and budget.'],
+  ['Design and prototype', 'Try the main screens in a clickable prototype. We watch where people get stuck, refine the interface, and confirm the flow before we build.'],
+  ['Build and test', 'We develop in small releases you can try on your own devices. We connect the app to your systems and test how it handles real data, errors, and interruptions.'],
+  ['Launch and improve', 'We prepare the app for the stores or deploy it to the web. After launch, we review feedback with you and plan fixes and updates around what people actually use.'],
+]
+
+function AppPreview() {
+  const [index, setIndex] = useState(0)
+  const project = projects[index]
+  function changePreview(step) {
+    setIndex(current => (current + step + projects.length) % projects.length)
   }
-]
 
-const stats = [
-  { value: '99.9%', label: 'Uptime' },
-  { value: '24/7', label: 'AI Availability' },
-  { value: '50+', label: 'Languages' },
-  { value: '<3s', label: 'Response Time' }
-]
-
-const testimonials = [
-  {
-    quote: "This AI scheduling system has transformed how we handle appointments. Our no-show rate dropped by 40%.",
-    author: "Sarah M.",
-    role: "Salon Owner",
-    avatar: "SM"
-  },
-  {
-    quote: "The voice AI is incredibly natural. Customers often don't realize they're talking to an AI assistant.",
-    author: "Michael R.",
-    role: "Healthcare Practice Manager",
-    avatar: "MR"
-  },
-  {
-    quote: "Setup was a breeze. We were up and running in less than 5 minutes with all our services configured.",
-    author: "Jennifer L.",
-    role: "Fitness Studio Owner",
-    avatar: "JL"
-  }
-]
+  return (
+    <figure className="preview" aria-label="Featured apps">
+      <div className="preview-stage">
+        <img className="loop" src="/images/studio-loop.webp" width="1254" height="1254" fetchPriority="high" alt="" />
+        <Device project={project} key={project.id} featured />
+      </div>
+      <figcaption>
+        <button type="button" aria-label="Previous app" onClick={() => changePreview(-1)}><Arrow direction="left" /></button>
+        <div aria-live="polite" aria-atomic="true">
+          <Link to={`/work/${project.id}`}>
+            <img src={`/${project.id}/icon.png`} width="24" height="24" alt="" />
+            {project.name}
+            <span>{project.category}</span>
+          </Link>
+        </div>
+        <button type="button" aria-label="Next app" onClick={() => changePreview(1)}><Arrow direction="right" /></button>
+      </figcaption>
+    </figure>
+  )
+}
 
 export default function Home() {
   return (
-    <div className="home-container">
-      {/* Hero Section */}
-      <section className="hero-section">
-        <div className="hero-content">
-          <h1 className="hero-title">
-            Intelligent AI Solutions for Modern Business
-          </h1>
-          <p className="hero-subtitle">
-            Transform your operations with AI-powered voice assistants, smart scheduling,
-            and seamless automation. Built for businesses that want to work smarter.
-          </p>
-          <div className="hero-actions">
-            <a
-              href="https://ai-schedule.innovative360ai.com/register"
-              className="btn btn-white btn-large"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Start Free Trial
-            </a>
-            <Link to="/products" className="btn btn-outline-white btn-large">
-              View Products
-            </Link>
-          </div>
-
-          {/* AI Voice Call Preview */}
-          <div className="ai-chat-preview">
-            <div className="phone-mockup">
-              <div className="phone-header">
-                <div className="call-icon">📞</div>
-                <div className="chat-header-info">
-                  <div className="chat-header-name">AI Voice Assistant</div>
-                  <div className="chat-header-status">Active Call - 00:47</div>
-                </div>
-              </div>
-              <div className="phone-messages">
-                <div className="call-status">
-                  <div className="waveform">
-                    <span className="wave-bar"></span>
-                    <span className="wave-bar"></span>
-                    <span className="wave-bar"></span>
-                    <span className="wave-bar"></span>
-                    <span className="wave-bar"></span>
-                  </div>
-                  <p className="listening-text">Listening...</p>
-                </div>
-                <div className="phone-message bot">
-                  <div className="phone-msg-avatar">🤖</div>
-                  <div className="phone-msg-bubble">
-                    Hi! I can help schedule your appointment. What service do you need?
-                  </div>
-                </div>
-                <div className="phone-message user">
-                  <div className="phone-msg-bubble">
-                    <span style={{ opacity: 0.7 }}>🎤</span> "Haircut tomorrow at 3pm"
-                  </div>
-                  <div className="phone-msg-avatar">👤</div>
-                </div>
-                <div className="phone-message bot">
-                  <div className="phone-msg-avatar">🤖</div>
-                  <div className="phone-msg-bubble">
-                    Perfect! Booked for tomorrow at 3:00 PM. Confirmation sent!
-                  </div>
-                </div>
-              </div>
-            </div>
+    <>
+      <section className="container hero">
+        <div className="hero-copy">
+          <p className="eyebrow">App development studio</p>
+          <h1>We build apps<br />people <em>love.</em></h1>
+          <p className="lead">We design and build custom mobile and web apps for startups and established businesses, from prototype to launch.</p>
+          <div className="actions">
+            <Link to="/contact" className="btn btn-accent">Start a project <Arrow /></Link>
+            <Link to="/#work" className="text-link">View our work <Arrow direction="down" /></Link>
           </div>
         </div>
+        <AppPreview />
       </section>
 
-      {/* Stats Section */}
-      <section className="stats-section">
-        <div className="stats-grid">
-          {stats.map((stat, index) => (
-            <div key={index} className="stat-item">
-              <div className="stat-value">{stat.value}</div>
-              <div className="stat-label">{stat.label}</div>
-            </div>
+      <section className="services" id="services" aria-label="Services">
+        <div className="container">
+          {services.map(service => (
+            <article key={service.name}>
+              <svg width="38" height="38" viewBox="0 0 40 40" strokeWidth="2.2" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" fill="none" aria-hidden="true">
+                {service.icon}
+              </svg>
+              <h2>{service.name}</h2>
+              <p>{service.copy}</p>
+            </article>
           ))}
         </div>
       </section>
 
-      {/* Products Section */}
-      <section className="products-section">
-        <div className="section-container">
-          <h2 className="section-title">Our Products</h2>
-          <p className="section-subtitle">
-            Comprehensive AI solutions designed to streamline your business operations
-          </p>
-          <div className="products-grid">
-            {products.map((product, index) => (
-              <div key={index} className="product-card">
-                <div className="product-icon">{product.icon}</div>
-                <h3 className="product-title">{product.title}</h3>
-                <p className="product-description">{product.description}</p>
-                <Link to={product.link} className="product-link">
-                  {product.cta} →
-                </Link>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Products />
 
-      {/* Testimonials Section */}
-      <section className="testimonials-section">
-        <div className="section-container">
-          <h2 className="section-title">What Our Customers Say</h2>
-          <p className="section-subtitle">
-            Businesses trust Innovative 360 AI to power their operations
-          </p>
-          <div className="testimonials-grid">
-            {testimonials.map((testimonial, index) => (
-              <div key={index} className="testimonial-card">
-                <p className="testimonial-quote">"{testimonial.quote}"</p>
-                <div className="testimonial-author">
-                  <div className="author-avatar">{testimonial.avatar}</div>
-                  <div className="author-info">
-                    <div className="author-name">{testimonial.author}</div>
-                    <div className="author-role">{testimonial.role}</div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+      <section id="process" className="container section process" aria-labelledby="process-heading">
+        <h2 id="process-heading">How we work</h2>
+        <div>
+          {process.map(([step, text], i) => (
+            <details key={step} open={i === 0}>
+              <summary><span>0{i + 1}</span>{step}</summary>
+              <p>{text}</p>
+            </details>
+          ))}
         </div>
       </section>
-
-      {/* CTA Section */}
-      <section className="cta-section">
-        <div className="section-container">
-          <h2 className="cta-title">Ready to Transform Your Business?</h2>
-          <p className="cta-subtitle">
-            Join hundreds of businesses already using AI to work smarter.
-            Start your free 14-day trial today.
-          </p>
-          <div className="cta-actions">
-            <a
-              href="https://ai-schedule.innovative360ai.com/register"
-              className="btn btn-white btn-large"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Start Free Trial
-            </a>
-            <Link to="/contact" className="btn btn-outline-white btn-large">
-              Contact Sales
-            </Link>
-          </div>
-        </div>
-      </section>
-    </div>
+    </>
   )
 }

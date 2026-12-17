@@ -1,3 +1,4 @@
+import ProtectedEmail from '../components/ProtectedEmail'
 import React from 'react'
 import './Legal.css'
 
@@ -114,7 +115,7 @@ export default function Privacy() {
               <li><strong>Portability:</strong> Request a copy of your data in a portable format</li>
               <li><strong>Opt-out:</strong> Opt out of marketing communications</li>
             </ul>
-            <p>To exercise these rights, please contact us at privacy@innovative360ai.com.</p>
+            <p>To exercise these rights, please contact us by email. <ProtectedEmail inbox="privacy" /></p>
           </div>
 
           <div className="legal-section">
@@ -163,7 +164,7 @@ export default function Privacy() {
             </p>
             <div className="contact-info">
               <p><strong>Innovative 360 AI</strong></p>
-              <p>Email: privacy@innovative360ai.com</p>
+              <p>Email: <ProtectedEmail inbox="privacy" /></p>
               <p>Address: Los Angeles, California</p>
             </div>
           </div>
