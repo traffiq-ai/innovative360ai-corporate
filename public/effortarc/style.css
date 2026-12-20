@@ -44,6 +44,9 @@ h1 span { color: var(--mint); display: block }
 .button:hover, .reveal:hover { background: white; color: var(--ink) }
 .preview { gap: 9px; text-decoration: none; color: var(--text); font-weight: 600; min-height: 44px }
 .preview:hover { color: var(--mint) }
+.tour-link { color: var(--text); font-weight: 600; text-decoration: none; padding-block: 10px }
+.tour-link span { color: var(--mint); margin-left: .3em }
+.tour-link:hover { color: var(--mint) }
 .preview span:last-child { font-size: .85rem; color: var(--soft); font-weight: 450 }
 .play { width: 13px; height: 16px; background: var(--mint); clip-path: polygon(0 0, 100% 50%, 0 100%) }
 .devices, .screen { display: grid; place-items: center; isolation: isolate }
@@ -71,11 +74,25 @@ dialog form { display: flex; justify-content: flex-end }
 dialog button { width: 44px; height: 44px; font-size: 1.65rem; color: white; border: none; background: transparent; cursor: pointer }
 dialog button:focus-visible { outline-offset: -4px }
 video { display: block; width: min(90vw, 39vh); aspect-ratio: 590 / 1278; max-height: calc(96dvh - 52px); background: black; border-radius: 18px }
-.features { position: relative; padding: 68px 0 68px min(42%, 520px); border-bottom: 1px solid var(--line); min-height: 660px }
+.features {
+  position: relative; padding: 60px 0 60px min(40vw, 495px); border-bottom: 1px solid var(--line); min-height: 670px;
+}
+.features.more { padding-inline: 0 min(40vw, 495px) }
+.features.more .screen { left: auto; right: 0 }
+.features .eyebrow { margin-bottom: 9px }
+.features h2 { font-size: clamp(2rem, 3.2vw, 2.85rem); letter-spacing: -.035em; line-height: 1.12 }
+.features.more h2 { font-size: clamp(1.8rem, 2.8vw, 2.35rem) }
+.features summary { padding-block: 13px }
+.features details:last-of-type { border-bottom: 0 }
+.features details p { max-width: 37em; padding: 0 1em 18px 0 }
+.features .preview { width: fit-content; margin-top: 10px }
 .screen { position: absolute; inset: 50px auto 50px 0; width: 41% }
-.screen img { width: min(86%, 232px); border-radius: 34px }
+.screen img { width: min(86%, 249px); border-radius: 36px }
 .screen::before { transform: none }
-.screen-link { display: none }
+a.screen { cursor: zoom-in; border-radius: 30px }
+a.screen:is(:hover,:focus-visible) img { box-shadow: 0 0 0 2px var(--mint), 0 18px 38px #0007 }
+.screen img { aspect-ratio: auto 563 / 1220 }
+.features small { white-space: nowrap }
 .features:has(details[open]) .fallback { display: none }
 .features summary { font-size: 1.17rem }
 .features details[open] summary { color: var(--mint); padding-bottom: 10px }
@@ -133,11 +150,19 @@ article h2, #contact { scroll-margin-top: 24px }
   .actions { margin-top: 20px; gap: 6px 18px; font-size: .91rem }
   .button { padding: 11px 14px; gap: 8px }
   .preview { gap: 6px }
-  .features { padding: 38px 0; min-height: 0 }
+  .features, .features.more { padding: 40px 0 30px; min-height: 0 }
+  .features h2, .features.more h2 { font-size: clamp(1.8rem, 7vw, 2.15rem) }
+  .features .eyebrow { margin-bottom: 6px }
+  .features summary { gap: 10px; line-height: 1.4; align-items: center; padding-block: 16px }
+  .features summary::after { line-height: 1; flex: none }
+  .features summary > span { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px }
+  .features small { margin-left: 0; font-size: .6rem }
+  .features details { scroll-margin-block: 16px }
   .features summary { font-size: 1.05rem }
-  .screen { display: none }
+  .screen.fallback { display: none }
+  .features a.screen { position: relative; inset: auto; width: 100%; margin: 8px 0 24px }
+  .features .screen img { width: min(48vw, 187px); border-radius: clamp(22px, 7vw, 29px); border-width: 4px }
   .features details p { padding: 0 0 12px }
-  .screen-link { display: block; padding-block: 10px; font-size: .94rem }
   .help { padding: 40px 0; gap: 40px }
   section h2 { font-size: 1.65rem; margin-bottom: 12px }
   article p:not(.eyebrow, .date), summary { font-size: 1.02rem }
@@ -145,7 +170,7 @@ article h2, #contact { scroll-margin-top: 24px }
   .contents ul { column-count: 1 }
 }
 @media (max-width: 350px) {
-  .preview span:last-child { display: none }
+  .tour-link { font-size: .94rem }
   .actions { gap: 6px 10px }
   .eyebrow { letter-spacing: .065em; font-size: .68rem }
 }
