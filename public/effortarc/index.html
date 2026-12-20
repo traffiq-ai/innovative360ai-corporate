@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#0b1418">
   <link rel="canonical" href="https://innovative360ai.com/effortarc/">
   <link rel="icon" type="image/png" href="/effortarc/icon.png">
-  <link rel="stylesheet" href="/effortarc/style.css?v=3.1">
+  <link rel="stylesheet" href="/effortarc/style.css?v=3.1-film">
 </head>
 <body>
   <header class="wrap">
@@ -23,7 +23,11 @@
       <p class="intro">Log sets and time your rest for free on iPhone. No account or monitor required. Add a heart rate sensor to see your pulse between sets.</p>
       <div class="actions">
         <a class="button" href="https://apps.apple.com/app/id6847435543">View on App Store <span aria-hidden="true">↗</span></a>
-        <a class="tour-link" href="#features">Preview 3.1 <span aria-hidden="true">↓</span></a>
+        <a class="tour-link" href="#features">Explore 3.1 <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="film-teaser">
+        <a class="launch" data-video="landscape" href="/effortarc/film-31/pm5.mp4" aria-label="Watch the EffortArc 3.1 launch film with Concept2 PM5 rowing, 30 seconds"><span class="film-still"><img src="/effortarc/film-31/rack.jpg" width="384" height="216" alt=""><span class="play" aria-hidden="true"></span></span><span>Watch the 3.1 film<span class="film-note">Strength, cardio &amp; PM5 rowing</span></span></a>
+        <a class="launch" data-video="portrait" href="/effortarc/film-31/pm5-vertical-captioned.mp4" aria-label="Watch the EffortArc 3.1 launch film with Concept2 PM5 rowing, 30 seconds"><span class="film-still"><img src="/effortarc/film-31/rack.jpg" width="384" height="216" alt=""><span class="play" aria-hidden="true"></span></span><span>Watch the 3.1 film<span class="film-note">Strength, cardio &amp; PM5 rowing</span></span></a>
       </div>
     </div>
     <div class="devices">
@@ -33,7 +37,11 @@
   </div>
   <section class="features wrap" id="features" aria-labelledby="new-title">
     <p class="eyebrow">Coming soon</p>
-    <h2 id="new-title">What’s new in 3.1</h2>
+    <div class="feature-title">
+      <h2 id="new-title">What’s new in 3.1</h2>
+      <a class="launch" data-video="landscape" href="/effortarc/film-31/pm5.mp4" aria-label="Watch the EffortArc 3.1 launch film with Concept2 PM5 rowing, 30 seconds"><span class="play" aria-hidden="true"></span>Watch film <span class="runtime">0:30</span></a>
+        <a class="launch" data-video="portrait" href="/effortarc/film-31/pm5-vertical-captioned.mp4" aria-label="Watch the EffortArc 3.1 launch film with Concept2 PM5 rowing, 30 seconds"><span class="play" aria-hidden="true"></span>Watch film <span class="runtime">0:30</span></a>
+    </div>
     <div class="screen fallback" aria-hidden="true"><img src="/effortarc/circuit-31.png" loading="lazy" alt=""></div>
     <details name="preview" open>
         <summary><span>Strength and cardio circuits<small>Pro</small></span></summary>
@@ -97,7 +105,7 @@
       </details>
       <details name="tour">
         <summary><span>Workout coach<small>Pro</small></span></summary>
-        <p>Plan one to seven days a week for home or the gym. Choose your level, equipment and avatar. Follow animated demonstrations with optional spoken cues. Set your own rounds, work intervals and rest times.<a class="preview" href="/effortarc/coach.mp4"><span class="play" aria-hidden="true"></span>Watch the coach <span>0:28</span></a></p>
+        <p>Plan one to seven days a week for home or the gym. Choose your level, equipment and avatar. Follow animated demonstrations with optional spoken cues. Set your own rounds, work intervals and rest times.<a class="preview" href="/effortarc/coach.mp4" data-video="coach"><span class="play" aria-hidden="true"></span>Watch the coach <span>0:28</span></a></p>
         <a class="screen" href="/effortarc/plan.png" aria-label="Enlarge screenshot for Workout coach">
           <img loading="lazy" src="/effortarc/plan.png" alt="A weekly plan with an advanced bodyweight core workout ready to preview">
         </a>
@@ -124,12 +132,13 @@
         </a>
       </details>
   </section>
-  <dialog aria-label="EffortArc Pro workout coach preview">
-    <form method="dialog"><button aria-label="Close preview" autofocus>×</button></form>
-    <video controls playsinline preload="none" aria-label="28-second preview of guided exercises, training levels and avatar choices, with music">
-      <source src="/effortarc/coach.mp4" type="video/mp4">
-      <a href="/effortarc/coach.mp4">Open the workout preview</a>
-    </video>
+  <dialog id="player" aria-labelledby="video-title">
+    <form method="dialog">
+      <span id="video-title"></span>
+      <a class="open-file" href="/effortarc/film-31/pm5.mp4">Open MP4 ↗</a>
+      <button aria-label="Close video" autofocus>×</button>
+    </form>
+    <video controls playsinline preload="none" aria-labelledby="video-title"></video>
   </dialog>
   <script>
     // Opening a lower item collapses the previous screenshot above it.
@@ -143,17 +152,40 @@
         }
       }));
     }
-    const preview = document.querySelector('dialog');
-    const movie = preview.querySelector('video');
-    if (preview.showModal) {
-      document.querySelector('.preview').addEventListener('click', event => {
-        event.preventDefault();
-        preview.showModal();
-        movie.play().catch(() => { /* Native playback controls remain available. */ });
+    const player = document.getElementById('player');
+    const movie = player.querySelector('video');
+    if (player.showModal) {
+      for (const link of document.querySelectorAll('a[data-video]')) {
+        link.setAttribute('aria-haspopup', 'dialog');
+        link.addEventListener('click', event => {
+          if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          const cut = link.dataset.video;
+          player.dataset.cut = cut;
+          player.querySelector('#video-title').textContent = cut === 'coach' ? 'Workout coach' : 'EffortArc 3.1';
+          player.querySelector('.open-file').href = link.href;
+          // The portrait edition already includes the captions in the picture.
+          if (cut === 'landscape') {
+            const track = document.createElement('track');
+            track.kind = 'captions';
+            track.srclang = 'en';
+            track.label = 'English';
+            track.src = '/effortarc/film-31/pm5.en.vtt';
+            movie.append(track);
+          }
+          movie.src = link.href;
+          player.showModal();
+          movie.play().catch(() => { /* Leave native playback controls and the direct MP4 link available. */ });
+        });
+      }
+      player.addEventListener('close', () => {
+        movie.pause();
+        movie.removeAttribute('src');
+        movie.replaceChildren();
+        movie.load();
       });
-      preview.addEventListener('close', () => movie.pause());
-      preview.addEventListener('click', event => {
-        if (event.target === preview) preview.close();
+      player.addEventListener('click', event => {
+        if (event.target === player) player.close();
       });
     }
   </script>

@@ -49,6 +49,34 @@ h1 span { color: var(--mint); display: block }
 .tour-link:hover { color: var(--mint) }
 .preview span:last-child { font-size: .85rem; color: var(--soft); font-weight: 450 }
 .play { width: 13px; height: 16px; background: var(--mint); clip-path: polygon(0 0, 100% 50%, 0 100%) }
+.launch {
+  display: inline-flex; align-items: center; gap: 16px; min-height: 44px;
+  color: var(--text); text-decoration: none; font-weight: 630; line-height: 1.3;
+}
+.launch:hover { color: var(--mint) }
+.launch[data-video="portrait"] { display: none }
+@media (max-width: 760px), (pointer: coarse) and (max-width: 1024px) {
+  .launch[data-video="portrait"] { display: inline-flex }
+  .launch[data-video="landscape"] { display: none }
+}
+.film-teaser { display: flex; margin-top: 28px }
+.film-still {
+  display: grid; place-items: center; flex: none; position: relative; width: 120px;
+  overflow: hidden; border-radius: 12px; box-shadow: 0 0 0 1px #ffffff24;
+}
+.film-still img { display: block; width: 100%; height: auto }
+.film-still::before, .film-still .play { position: absolute }
+.film-still::before {
+  content: ""; width: 34px; height: 34px; border-radius: 50%; background: #071011ce; border: 1px solid #ffffff87;
+}
+.film-still .play { width: 11px; height: 13px; background: #fff; margin-left: 3px }
+.launch:hover .film-still { box-shadow: 0 0 0 2px var(--mint) }
+.film-note, .runtime { color: var(--soft); font-size: .88rem; font-weight: 450 }
+.film-note { display: block; margin-top: 5px }
+.feature-title { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2px 14px; margin-bottom: 18px }
+.feature-title h2 { margin-bottom: 0 }
+.feature-title .launch { gap: 9px; font-size: .98rem }
+.feature-title .play { width: 11px; height: 14px }
 .devices, .screen { display: grid; place-items: center; isolation: isolate }
 .devices { position: relative; width: min(100%, 452px); justify-self: center; padding-right: 9% }
 .devices::before, .screen::before {
@@ -68,12 +96,27 @@ h1 span { color: var(--mint); display: block }
 }
 .watch img { display: block; width: 100%; height: auto; border-radius: 25% }
 .watch::after { content: ""; position: absolute; left: 100%; top: 22%; width: 7%; height: 21%; border-radius: 0 5px 5px 0; background: repeating-linear-gradient(#83928c 0 1px,#40524f 1px 2px) }
-dialog { padding: 0; background: transparent; color: white; border: none; max-height: 96dvh; overflow: auto }
+dialog {
+  --frame: 16 / 9; --ratio: 1.77778;
+  padding: 0; background: transparent; color: white; border: none;
+  width: min(94vw, 1140px, calc((96vh - 52px) * var(--ratio)));
+  width: min(94vw, 1140px, calc((96dvh - 52px) * var(--ratio)));
+  max-width: 96vw; max-height: 96dvh; overflow: auto;
+}
+dialog[data-cut="portrait"] { --frame: 9 / 16; --ratio: .5625 }
+dialog[data-cut="coach"] { --frame: 590 / 1278; --ratio: .46166 }
 dialog::backdrop { background: #020709ed }
-dialog form { display: flex; justify-content: flex-end }
-dialog button { width: 44px; height: 44px; font-size: 1.65rem; color: white; border: none; background: transparent; cursor: pointer }
-dialog button:focus-visible { outline-offset: -4px }
-video { display: block; width: min(90vw, 39vh); aspect-ratio: 590 / 1278; max-height: calc(96dvh - 52px); background: black; border-radius: 18px }
+dialog form { display: flex; align-items: center; justify-content: flex-end; gap: 14px; height: 48px }
+#video-title { margin-right: auto; font-size: 1rem; font-weight: 640; letter-spacing: -.02em }
+.open-file { color: var(--soft); font-size: .875rem; text-decoration: none; white-space: nowrap; padding-block: 10px }
+dialog button { width: 44px; height: 44px; font-size: 1.65rem; color: white; border: none; border-radius: 50%; background: transparent; cursor: pointer }
+dialog button:focus-visible { outline: 2px solid var(--mint); outline-offset: -4px }
+video { display: block; width: 100%; aspect-ratio: var(--frame); background: black; border-radius: 14px; object-fit: contain }
+@media (max-height: 610px), (max-width: 340px) {
+  #video-title { display: none }
+  dialog form { gap: 2px; justify-content: space-between }
+  .open-file { font-size: .8rem }
+}
 .features {
   position: relative; padding: 60px 0 60px min(40vw, 495px); border-bottom: 1px solid var(--line); min-height: 670px;
 }
@@ -150,6 +193,12 @@ article h2, #contact { scroll-margin-top: 24px }
   .actions { margin-top: 20px; gap: 6px 18px; font-size: .91rem }
   .button { padding: 11px 14px; gap: 8px }
   .preview { gap: 6px }
+  .film-teaser { margin-top: 20px }
+  .film-teaser .launch { gap: 12px }
+  .film-still { width: clamp(94px, 28vw, 120px) }
+  .film-note { font-size: .82rem }
+  .feature-title { margin-bottom: 6px }
+  .feature-title h2 { margin-bottom: 0 }
   .features, .features.more { padding: 40px 0 30px; min-height: 0 }
   .features h2, .features.more h2 { font-size: clamp(1.8rem, 7vw, 2.15rem) }
   .features .eyebrow { margin-bottom: 6px }
