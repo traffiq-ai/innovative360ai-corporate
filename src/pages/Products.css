@@ -10,6 +10,8 @@
               -1.2cqw .55cqw 0 1.8cqw #282828, -2.8cqw 5cqw 7cqw #160a0633, -7cqw 12cqw 16cqw #27110526;
 }
 .device img { width: 100%; height: 100%; border-radius: 13.8% / 6.45%; object-fit: cover }
+/* UnBurn’s screenshots already include the camera cutout. */
+.unburn-device .device-frame::before { display: none }
 .device-frame::before {
   content: "";
   position: absolute;
@@ -37,6 +39,7 @@
 .project-art { aspect-ratio: 1.55 }
 .effortarc { background: radial-gradient(ellipse at 50% 92%, #328272, #123433 60%, #0b1b1e) }
 .medrecord { background: linear-gradient(145deg, #c5dcff, #e1eeff 50%, #a0c2ef) }
+.unburn { background: linear-gradient(135deg, #9fded4, #d2ede0 52%, #72bfb1) }
 .project-art > img {
   position: absolute;
   left: 8%;
@@ -53,9 +56,11 @@
   transition: transform .5s ease;
 }
 .project-art.medrecord .device { transform: rotate(-9deg); margin-left: 32% }
+.project-art.unburn .device { width: 42%; margin-top: 7% }
 .project:hover .project-art .device { transform: translateY(-2%) rotate(0) }
-.project-heading { display: flex; justify-content: space-between; align-items: center; margin-block: 24px 12px }
-.project-heading .arrow { width: 27px; height: 27px }
+.project-heading { display: flex; gap: 14px; align-items: center; margin-block: 24px 12px }
+.project-heading span { color: var(--muted); font-size: 14px }
+.project-heading .arrow { width: 27px; height: 27px; margin-left: auto }
 .project:hover .project-heading { color: var(--button) }
 .project p, .project-story div p { color: var(--muted); font-size: 17px; max-width: 32em }
 .project-detail { align-items: start; grid-template-columns: 1.1fr 1fr }
@@ -73,6 +78,11 @@
   .project-heading { margin-block: 18px 8px }
   .project p { font-size: 16px }
   .project-detail .page-intro > a { margin-bottom: 24px }
-  .project-detail { padding-top: 22px }
+  .project-detail.section { padding-top: 22px }
   .project-story { margin-top: 0 }
+}
+@media (max-width: 440px) {
+  .project-detail .actions { gap: 10px 16px }
+  .project-detail .actions a { font-size: 14px; gap: 6px }
+  .project-detail .actions .btn { padding-inline: 16px }
 }

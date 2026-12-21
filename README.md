@@ -20,6 +20,7 @@ Run `npm run build` for the production build and email exposure check, then `npm
 | `/` | Featured app previews, services, selected work, project process |
 | `/about` | Studio and approach |
 | `/contact` | Project brief, email draft and copy options |
+| `/work/unburn`, `/work/campaigns` | Upcoming iPhone app and interactive marketing platform preview |
 | `/work/effortarc`, `/work/medrecord` | Project examples and app support links |
 | `/products` | Redirect to the portfolio at `/#work` |
 | `/privacy`, `/terms`, `/sms-terms` | Existing corporate policies |
@@ -27,7 +28,9 @@ Run `npm run build` for the production build and email exposure check, then `npm
 
 ## Maintaining the site
 
-Edit the homepage in `src/pages/Home.jsx`. The two project pages share their content and screenshots with the homepage through `src/pages/Products.jsx`. Keep links to the standalone pages in `public/effortarc` and `public/medrecord` as ordinary browser links with trailing slashes.
+Edit the homepage in `src/pages/Home.jsx`. The project pages, carousel, portfolio and footer share the product list in `src/pages/Products.jsx`. Keep links to the standalone pages in `public/effortarc` and `public/medrecord` as ordinary browser links with trailing slashes.
+
+The UnBurn preview uses the public marketing images in `src/assets/unburn`. Update its availability when the app launches. The Campaigns preview uses fictional seven-day data in `src/components/CampaignPreview.jsx`. Only the sign-in links lead to the private platform. Keep reports, credentials and account identifiers out of this site.
 
 Use `src/components/ProtectedEmail.jsx` for corporate addresses. The contact form prepares a draft in the visitor’s email client or copies the brief for webmail. The visitor sends the message. See [implementation notes](docs/implementation-status.md) for the limits of the address protection.
 

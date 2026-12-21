@@ -69,9 +69,9 @@ function AppPreview() {
         <button type="button" aria-label="Previous app" onClick={() => changePreview(-1)}><Arrow direction="left" /></button>
         <div aria-live="polite" aria-atomic="true">
           <Link to={`/work/${project.id}`}>
-            <img src={`/${project.id}/icon.png`} width="24" height="24" alt="" />
+            <img src={project.icon} width="24" height="24" alt="" />
             {project.name}
-            <span>{project.category}</span>
+            <span>{project.status || project.category}</span>
           </Link>
         </div>
         <button type="button" aria-label="Next app" onClick={() => changePreview(1)}><Arrow direction="right" /></button>

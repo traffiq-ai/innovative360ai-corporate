@@ -15,7 +15,8 @@ export default function About() {
       <section className="approach">
         <h2>We build our own apps, too.</h2>
         <div>
-          <p>We know what it takes to make an app useful after the first download. In <Link to="/work/effortarc">EffortArc</Link>, that means letting a runner see how their effort changed over a workout. In <Link to="/work/medrecord">MedRecord</Link>, it means making a draft easy for a clinician to check before signing.</p>
+          <p>We build around everyday tasks. Runners use <Link to="/work/effortarc">EffortArc</Link> to see how their effort changed over a workout. Clinicians use <Link to="/work/medrecord">MedRecord</Link> to check a draft note before signing it.</p>
+          <p>Our upcoming iPhone app, <Link to="/work/unburn">UnBurn</Link>, turns daily check-ins into a picture of work stress over time. We also built <Link to="/work/campaigns">Campaigns</Link> to see which ads lead people to download our apps.</p>
           <p>We start your project the same way. Show us the task people repeat, the screen they struggle with, or the spreadsheet they’ve outgrown. We’ll prototype a better way to do it, then build and test it with you.</p>
           <Link className="text-link" to="/#process">How we work <Arrow /></Link>
         </div>

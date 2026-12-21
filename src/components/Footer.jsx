@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom'
 import { Brand, navLinks } from './Navbar'
 import Arrow from './Arrow'
+import { projects } from '../pages/Products'
 import './Footer.css'
 
 export default function Footer() {
@@ -25,9 +26,12 @@ export default function Footer() {
             <Link to="/contact">Contact</Link>
           </div>
           <div>
-            <h3>App support</h3>
-            <a href="/effortarc/">EffortArc</a>
-            <a href="/medrecord/">MedRecord</a>
+            <h3>Products</h3>
+            {projects.map(project => (
+              <a key={project.id} href={project.site}>
+                {project.name}{project.id === 'campaigns' && ' sign-in'}
+              </a>
+            ))}
           </div>
           <div>
             <h3>Legal</h3>

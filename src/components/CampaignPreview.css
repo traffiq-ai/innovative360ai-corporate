@@ -1,0 +1,53 @@
+.campaign-demo {
+  container-type: inline-size;
+  background: white;
+  position: relative;
+  color: #1b1d20;
+  border-radius: 4% / 5%;
+  box-shadow: 0 1px 2px #351b1226, 0 8px 20px #5024101c, 0 24px 44px -12px #532a234d;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+.demo-brand, .demo-tools, .demo-totals, .demo-totals > div {
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+  padding-inline: 5cqw;
+}
+.demo-brand {
+  font-size: 4.7cqw;
+  font-weight: 600;
+  letter-spacing: -.04em;
+  padding-block: 3.6cqw;
+  border-bottom: 1px solid #e6e7ea;
+}
+.demo-brand img { width: 6.3cqw }
+.campaign-demo span {
+  margin-left: auto;
+  color: #525b66;
+  font-size: max(11px, 3.2cqw);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.demo-tools { font-size: max(11px, 3.7cqw); padding-block: 4cqw }
+.demo-tools [role="group"] { display: flex; background: #edf0f3; padding: 3px; border-radius: 11px }
+.demo-tools button { min-height: 40px; padding: 6px 2.6cqw; font-size: clamp(13px, 3.4cqw, 16px); font-weight: 500; border-radius: 8px }
+.demo-tools button[aria-pressed="true"] { background: white; box-shadow: 0 1px 3px #12192126 }
+.demo-tools button[aria-pressed="false"]:hover { color: var(--button) }
+.demo-totals { font-size: max(11px, 3.6cqw); color: #474d54 }
+.demo-totals > div { flex: 1; padding: 0 2cqw 0 0; gap: 1.6cqw }
+.demo-totals > div + div { padding-left: 4cqw; border-left: 1px solid #d5d9df }
+.demo-totals i { width: 2.2cqw; aspect-ratio: 1; border-radius: 50% }
+.demo-totals strong { font-size: 6.6cqw; margin-left: auto; letter-spacing: -.05em; color: #181c21 }
+.campaign-demo svg { width: 90%; margin-inline: auto; box-sizing: content-box; padding-block: 4cqw 5cqw }
+.preview-stage .campaign-demo { width: 86%; transform: rotate(-5deg); animation: reveal .45s ease-out }
+.campaigns { background: linear-gradient(130deg, #ffc092, #ffdec1 48%, #f58f64) }
+.project-art.campaigns { display: grid; place-items: center }
+.project-art .campaign-demo { width: 68%; transform: rotate(-5deg); transition: transform .5s ease }
+.project:hover .campaign-demo { transform: rotate(0) }
+.project-preview.campaigns { padding-block: 11% }
+.project-preview .campaign-demo { width: 86% }
+@media (max-width: 520px) {
+  .project-preview .campaign-demo { width: 92% }
+  .project-preview.campaigns { padding-block: 6% }
+}

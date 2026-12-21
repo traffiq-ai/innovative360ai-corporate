@@ -34,7 +34,7 @@
 .preview figcaption img { border-radius: 23% }
 .preview figcaption span { display: flex; align-items: center; gap: 9px; font-size: 14px; color: var(--muted); font-weight: 400 }
 .preview figcaption span::before { content: ""; width: 3px; height: 3px; border-radius: 50%; background: #8c8a85 }
-.preview button { border: 1px solid #cfcec9; width: 40px; height: 40px; border-radius: 50%; transition: background-color .2s, color .2s }
+.preview button { flex-shrink: 0; border: 1px solid #cfcec9; width: 40px; height: 40px; border-radius: 50%; transition: background-color .2s, color .2s }
 .preview button:hover { background: var(--ink); color: white; border-color: var(--ink) }
 .services { border-block: 1px solid var(--line); background: #f4f3ee }
 .service-list { display: grid; grid-template-columns: repeat(4, 1fr); padding-block: clamp(38px, 4vw, 64px) }
@@ -146,4 +146,6 @@
   .hero .actions a { font-size: 13px }
   .hero .actions .btn { padding-inline: 12px }
   .preview figcaption { gap: 5px }
+  .preview figcaption a { min-width: 0; gap: 5px; font-size: 14px }
+  .preview figcaption span { gap: 5px; font-size: 12px }
 }

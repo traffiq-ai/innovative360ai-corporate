@@ -1,13 +1,61 @@
 import { Link, Navigate, useParams } from 'react-router-dom'
 import Arrow from '../components/Arrow'
+import CampaignPreview from '../components/CampaignPreview'
+import unburnIcon from '../assets/unburn/icon-256.png'
+import unburnToday from '../assets/unburn/1-today.jpg'
+import unburnTrends from '../assets/unburn/2-trends.jpg'
 import './Products.css'
 
 export const projects = [
+  {
+    id: 'unburn',
+    name: 'UnBurn',
+    category: 'Wellbeing',
+    platform: 'Coming soon to iPhone',
+    status: 'Coming soon',
+    icon: unburnIcon,
+    preview: unburnToday,
+    previewAlt: 'UnBurn showing a sample burnout index and a suggestion to sort today’s tasks',
+    screen: unburnTrends,
+    alt: 'UnBurn showing a sample 90-day trend with a peak in late November',
+    summary: 'A private, 30-second daily check-in helps you spot patterns in work stress and pick one small step for today.',
+    question: 'Was it a tough day or a tough month?',
+    description: 'A rough Monday can color your whole week. UnBurn brings two weeks of check-ins together so you can see how things have changed and what’s been weighing on you.',
+    features: [
+      ['Check in on your iPhone', 'Record how you’re feeling and, if you like, what made work difficult. Your check-ins stay on your phone.'],
+      ['See the pattern', 'The burnout index reflects your last 14 days. UnBurn Pro adds longer views so you can look back over 30 or 90 days.'],
+      ['Try one small change', 'If your workload keeps coming up, today’s step might be to decide which tasks to do, defer, or drop.'],
+    ],
+    site: 'https://unburn.innovative360ai.com/',
+    action: 'Explore UnBurn',
+    more: ['Take the free 2-minute check', 'https://unburn.innovative360ai.com/check/'],
+  },
+  {
+    id: 'campaigns',
+    name: 'Campaigns',
+    category: 'Marketing',
+    platform: 'Invite-only web platform',
+    status: 'Invite only',
+    icon: '/favicon.svg?v=2',
+    summary: 'A marketing platform where teams plan campaigns, compare ads, and see which videos lead to app downloads.',
+    question: 'Which ad led to more downloads?',
+    description: 'In the seven-day example above, the studio video gets more clicks. Switch to downloads and the trail video comes out ahead. We built Campaigns so teams can see that difference before choosing their next ad.',
+    features: [
+      ['Plan together', 'Draft paid and organic campaigns, then compare estimated audience sizes before publishing a Meta ad.'],
+      ['Compare ads side by side', 'See spend and clicks alongside first-time downloads that Apple attributes to each ad. When Apple hasn’t reported a count, Campaigns marks it as pending.'],
+      ['Follow results over time', 'See ad performance and App Store trends in a daily report, along with views and watch time for YouTube videos and Shorts.'],
+    ],
+    site: 'https://campaigns.innovative360ai.com/',
+    action: 'Sign in to Campaigns',
+  },
   {
     id: 'effortarc',
     name: 'EffortArc',
     category: 'Fitness',
     platform: 'iPhone & Apple Watch',
+    icon: '/effortarc/icon.png',
+    site: '/effortarc/',
+    more: ['Explore EffortArc features', '/effortarc/#features'],
     preview: '/effortarc/hiking.png',
     previewAlt: 'EffortArc showing a live hiking workout with heart rate zones and GPS distance',
     screen: '/effortarc/workout.png',
@@ -26,6 +74,9 @@ export const projects = [
     name: 'MedRecord',
     category: 'Healthcare',
     platform: 'iPhone & iPad',
+    icon: '/medrecord/icon.png',
+    site: '/medrecord/',
+    more: ['Follow a sample visit', '/medrecord/journey/'],
     preview: '/medrecord/journey/shots/1-schedule.jpg',
     previewAlt: 'MedRecord daily schedule showing two sample appointments',
     screen: '/medrecord/journey/shots/3-record.jpg',
@@ -41,9 +92,10 @@ export const projects = [
   },
 ]
 
-export function Device({ project, featured = false }) {
+export function Device({ project, featured = false, interactive = false }) {
+  if (project.id === 'campaigns') return <CampaignPreview interactive={interactive} />
   return (
-    <div className="device">
+    <div className={`device ${project.id}-device`}>
       <div className="device-frame">
         <img src={featured ? project.preview : project.screen} alt={featured ? project.previewAlt : project.alt} />
       </div>
@@ -59,11 +111,13 @@ export default function Products() {
         {projects.map(project => (
           <Link className="project" to={`/work/${project.id}`} key={project.id}>
             <div className={`project-art ${project.id}`}>
-              <img src={`/${project.id}/icon.png`} width="70" height="70" alt="" />
+              {project.id !== 'campaigns' && <img src={project.icon} width="70" height="70" alt="" />}
               <Device project={project} />
             </div>
             <div className="project-heading">
-              <h3>{project.name}</h3><Arrow />
+              <h3>{project.name}</h3>
+              {project.status && <span>{project.status}</span>}
+              <Arrow />
             </div>
             <p>{project.summary}</p>
           </Link>
@@ -85,12 +139,21 @@ export function Project() {
         <h1>{project.name}</h1>
         <p className="lead">{project.summary}</p>
         <div className="actions">
-          <Link className="btn btn-accent" to="/contact">Start a project <Arrow /></Link>
-          <a className="text-link" href={`/${id}/#help`}>App support <Arrow /></a>
+          {project.action ? (
+            <>
+              <a className="btn btn-accent" href={project.site}>{project.action} <Arrow /></a>
+              <Link className="text-link" to="/contact">Start a project <Arrow /></Link>
+            </>
+          ) : (
+            <>
+              <Link className="btn btn-accent" to="/contact">Start a project <Arrow /></Link>
+              <a className="text-link" href={`${project.site}#help`}>App support <Arrow /></a>
+            </>
+          )}
         </div>
       </div>
       <div className={`project-preview ${id}`}>
-        <Device project={project} />
+        <Device project={project} interactive />
       </div>
       <div className="project-story">
         <h2>{project.question}</h2>
@@ -101,9 +164,7 @@ export function Project() {
             <p>{text}</p>
           </div>
         ))}
-        {id === 'medrecord'
-          ? <a className="text-link" href="/medrecord/journey/">Follow a sample visit <Arrow /></a>
-          : <a className="text-link" href="/effortarc/#features">Explore EffortArc features <Arrow /></a>}
+        {project.more && <a className="text-link" href={project.more[1]}>{project.more[0]} <Arrow /></a>}
       </div>
     </article>
   )
