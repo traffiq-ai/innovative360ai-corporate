@@ -27,6 +27,24 @@ const services = [
   },
 ]
 
+const milestones = [
+  {
+    version: 'First version',
+    description: 'We build a working app from your requirements. You have two weeks to test it and send us your feedback.',
+    payment: 'Due after review',
+  },
+  {
+    version: 'Revised version',
+    description: 'We deliver your requested changes within one week of receiving your feedback. You then have another two weeks to review the update.',
+    payment: 'Due on delivery',
+  },
+  {
+    version: 'Final version',
+    description: 'We make your final changes and deliver the completed app.',
+    payment: 'Due on delivery',
+  },
+]
+
 const process = [
   ['Define the first release', 'We walk through the task your customer or team needs to complete. Together we choose the features that belong in the first release and agree on a scope, timeline, and budget.'],
   ['Design and prototype', 'Try the main screens in a clickable prototype. We watch where people get stuck, refine the interface, and confirm the flow before we build.'],
@@ -79,7 +97,7 @@ export default function Home() {
       </section>
 
       <section className="services" id="services" aria-label="Services">
-        <div className="container">
+        <div className="container service-list">
           {services.map(service => (
             <article key={service.name}>
               <svg width="38" height="38" viewBox="0 0 40 40" strokeWidth="2.2" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" fill="none" aria-hidden="true">
@@ -90,6 +108,26 @@ export default function Home() {
             </article>
           ))}
         </div>
+        <section className="container pricing" id="pricing" aria-labelledby="pricing-heading">
+          <div>
+            <h2 id="pricing-heading">iOS app and static website</h2>
+            <p className="price-total">$3,000 <span>fixed price</span></p>
+            <p className="lead">You get three versions of your app and two rounds of feedback.</p>
+            <p className="hosting">The price covers your custom domain and hosting fees for the first year. We set up Amazon S3, Amazon CloudFront, and an SSL certificate if required.</p>
+            <p className="backend-note">Backend services cost extra.</p>
+            <Link to="/contact" className="btn btn-accent">Start a project <Arrow /></Link>
+          </div>
+          <ol aria-label="Payment schedule">
+            {milestones.map(({ version, description, payment }, i) => (
+              <li key={version}>
+                <span className="stage-number" aria-hidden="true">0{i + 1}</span>
+                <h3>{version}</h3>
+                <p>{description}</p>
+                <p className="installment"><strong>$1,000</strong> {payment}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
       </section>
 
       <Products />

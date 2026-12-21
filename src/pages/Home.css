@@ -37,14 +37,40 @@
 .preview button { border: 1px solid #cfcec9; width: 40px; height: 40px; border-radius: 50%; transition: background-color .2s, color .2s }
 .preview button:hover { background: var(--ink); color: white; border-color: var(--ink) }
 .services { border-block: 1px solid var(--line); background: #f4f3ee }
-.services > div { display: grid; grid-template-columns: repeat(4, 1fr); padding-block: clamp(38px, 4vw, 64px) }
-.services article { padding-inline: clamp(24px, 3vw, 46px) }
-.services article + article { border-left: 1px solid #d9d8d1 }
-.services article:first-child { padding-left: 0 }
-.services article:last-child { padding-right: 0 }
-.services svg { color: var(--accent); margin-bottom: 22px }
-.services h2 { font-size: clamp(22px, 1.8vw, 28px); letter-spacing: -.04em }
-.services p { color: var(--muted); margin-top: 12px; line-height: 1.55; font-size: 16px; letter-spacing: -.012em }
+.service-list { display: grid; grid-template-columns: repeat(4, 1fr); padding-block: clamp(38px, 4vw, 64px) }
+.service-list article { padding-inline: clamp(24px, 3vw, 46px) }
+.service-list article + article { border-left: 1px solid #d9d8d1 }
+.service-list article:first-child { padding-left: 0 }
+.service-list article:last-child { padding-right: 0 }
+.service-list svg { color: var(--accent); margin-bottom: 22px }
+.service-list h2 { font-size: clamp(22px, 1.8vw, 28px); letter-spacing: -.04em }
+.service-list p { color: var(--muted); margin-top: 12px; line-height: 1.55; font-size: 16px; letter-spacing: -.012em }
+.pricing {
+  display: grid;
+  grid-template-columns: 35% 1fr;
+  gap: 6%;
+  border-top: 1px solid var(--line);
+  padding-block: clamp(42px, 4.6vw, 72px);
+}
+.pricing h2 { font-size: clamp(24px, 2.1vw, 32px); text-wrap: balance }
+.price-total { margin-block: 16px 22px; font-size: clamp(56px, 5.5vw, 84px); font-weight: 600; line-height: 1; letter-spacing: -.055em }
+.price-total span { font-size: 16px; color: var(--muted); font-weight: 400; letter-spacing: -.01em; white-space: nowrap }
+.pricing .lead { max-width: 19em }
+.hosting { margin-top: 16px; color: var(--muted); letter-spacing: -.012em; text-wrap: pretty }
+.backend-note { margin-top: 9px; font-weight: 500; letter-spacing: -.012em }
+.pricing .btn { margin-top: 28px }
+.pricing li {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  align-items: baseline;
+  gap: 9px 18px;
+}
+.pricing li + li { border-top: 1px solid var(--line); margin-top: 24px; padding-top: 24px }
+.stage-number { color: var(--button); font-size: 14px; font-weight: 500 }
+.pricing h3, .installment strong { font-size: clamp(21px, 1.7vw, 26px); letter-spacing: -.035em; line-height: 1.2 }
+.pricing li p { grid-column: 2; color: var(--muted); letter-spacing: -.012em; text-wrap: pretty }
+.pricing li .installment { grid-area: 1 / 3 / 3; text-align: right; font-size: 14px }
+.installment strong { display: block; margin-bottom: 9px; color: var(--ink); font-weight: 600 }
 .process { display: grid; grid-template-columns: 43% 1fr; border-top: 1px solid var(--line) }
 .process details { border-bottom: 1px solid var(--line) }
 .process summary {
@@ -69,9 +95,11 @@
   .hero .lead { max-width: 94% }
   .hero .actions { margin-top: 28px }
   .hero .actions .btn { padding: 15px 21px }
-  .services > div { grid-template-columns: 1fr 1fr; gap: 32px 42px }
-  .services article, .services article + article { padding: 0; border: none }
-  .services svg { margin-bottom: 15px }
+  .service-list { grid-template-columns: 1fr 1fr; gap: 32px 42px }
+  .service-list article, .service-list article + article { padding: 0; border: none }
+  .service-list svg { margin-bottom: 15px }
+  .pricing { grid-template-columns: 34% 1fr; gap: 4% }
+  .pricing li { grid-template-columns: 20px 1fr auto; column-gap: 12px }
 }
 @media (max-width: 900px) {
   .hero .actions { gap: 17px }
@@ -89,6 +117,9 @@
   .preview { width: min(100%, 490px) }
   .preview figcaption { margin-top: 18px; gap: 10px }
   .preview button { width: 44px; height: 44px }
+  .pricing { grid-template-columns: 1fr; gap: 32px }
+  .pricing .lead { max-width: none }
+  .pricing li:first-child { border-top: 1px solid var(--line); padding-top: 26px }
   .process { grid-template-columns: 1fr; gap: 28px }
   .process summary span { min-width: 38px }
   .process details p { margin-inline: 38px 10px; font-size: 16px }
@@ -99,10 +130,16 @@
   .hero .actions { gap: 18px; margin-top: 24px }
   .hero .actions a { font-size: 14px }
   .hero .actions .btn { padding: 15px 17px }
-  .services > div { grid-template-columns: 1fr; gap: 28px }
-  .services article { display: grid; grid-template-columns: 38px auto; gap: 8px 14px; align-items: center }
-  .services svg { margin: 0; width: 32px; height: 32px }
-  .services p { grid-column: 2; margin: 0 }
+  .service-list { grid-template-columns: 1fr; gap: 28px }
+  .service-list article { display: grid; grid-template-columns: 38px auto; gap: 8px 14px; align-items: center }
+  .service-list svg { margin: 0; width: 32px; height: 32px }
+  .service-list p { grid-column: 2; margin: 0 }
+  .pricing { padding-block: 34px }
+  .price-total { margin-block: 14px 18px }
+  .pricing .btn { margin-top: 22px }
+  .pricing li { grid-template-columns: 22px 1fr; gap: 9px }
+  .pricing li .installment { grid-area: auto / 2; text-align: left; font-size: 15px }
+  .installment strong { margin: 0 4px 0 0; display: inline; font-size: 17px }
 }
 @media (max-width: 360px) {
   .hero .actions { gap: 11px }
