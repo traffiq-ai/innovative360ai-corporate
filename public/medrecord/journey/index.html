@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How it works · MedRecord by Innovative 360</title>
-<meta name="description" content="A visual patient journey for MedRecord, an iPhone and iPad app for physical therapy and chiropractic visits. A swim-lane map follows one visit from scheduling, intake and consent through recording, on-device note drafting, coding, signing and hand-off to the practice's own EHR, with real app screenshots for each step. Similar to a service blueprint or product explainer.">
+<meta name="description" content="A visual patient journey for MedRecord, an iPhone and iPad app for physical therapy and chiropractic visits. A swim-lane map follows one visit from scheduling, intake and verbal consent through recording, on-device transcription, MedAI note drafting, a one-pass review of the day's notes, coding, signing and hand-off to the practice's own EHR, with real app screenshots for each step. Similar to a service blueprint or product explainer.">
 <link rel="canonical" href="https://innovative360ai.com/medrecord/journey/">
 <link rel="icon" type="image/png" href="/medrecord/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,7 +34,7 @@ header{background:var(--sky);color:var(--skyink)}
 .lede{font-size:clamp(17px,1.6vw,19px);max-width:60ch;margin:16px 0 30px}
 
 /* journey map */
-.map{display:grid;grid-template-columns:8.5em repeat(7,minmax(0,1fr));grid-template-rows:auto repeat(3,auto);grid-auto-flow:column;gap:8px;background:var(--bg);color:var(--ink);border-radius:20px;padding:16px}
+.map{display:grid;grid-template-columns:8.5em repeat(8,minmax(0,1fr));grid-template-rows:auto repeat(3,auto);grid-auto-flow:column;gap:8px;background:var(--bg);color:var(--ink);border-radius:20px;padding:16px}
 .stage{display:contents}
 .hd{display:flex;align-items:center;gap:8px;font:600 15px/1.2 Outfit,sans-serif;padding:6px 2px 4px}
 .num{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:13px}
@@ -91,8 +91,8 @@ footer p{max-width:90ch}
 <header class="band">
 <div class="wrap">
  <div class="brand"><a href="/medrecord/" class="home"><img class="mark" src="/medrecord/icon.png" width="30" height="30" alt="">MedRecord</a><span class="links"><a href="/medrecord/">Support</a><a href="/medrecord/privacy/">Privacy</a></span></div>
- <h1>One patient visit, from the schedule to your billing team</h1>
- <p class="lede">MedRecord records a physical therapy or chiropractic visit on iPhone or iPad, writes the note on the device, and hands a signed note and coded charges to the system your practice already uses.</p>
+ <h1>Record every visit. Finish the notes in one pass.</h1>
+ <p class="lede">MedRecord records physical therapy and chiropractic visits on iPhone or iPad and transcribes them on the device. MedAI drafts each note from the transcript. Later, the clinician reviews, codes and signs the day's notes in one pass, and hands them to the system the practice already uses.</p>
 
  <div class="map" role="table" aria-label="Patient journey through one visit">
   <div class="stage labels">
@@ -104,41 +104,47 @@ footer p{max-width:90ch}
   <div class="stage">
    <div class="hd"><span class="num">1</span>Schedule</div>
    <div class="c" data-l="Patient">Books a visit or a course of care</div>
-   <div class="c app" data-l="In MedRecord">Visit lands on the day, week or month view; <b>a repeating series</b> comes from the plan of care</div>
+   <div class="c app" data-l="In MedRecord">Visits come in <b>from a CSV file, iPhone Calendar or a screenshot</b>, or are booked in the app</div>
    <div class="c" data-l="Practice system">Front desk keeps booking and reminders as usual</div>
   </div>
   <div class="stage">
    <div class="hd"><span class="num">2</span>Check in</div>
-   <div class="c" data-l="Patient">Fills in intake on the iPad, rates pain and function, signs consent to record</div>
+   <div class="c" data-l="Patient">Fills in intake on the iPad and rates pain and function</div>
    <div class="c app" data-l="In MedRecord"><b>Flags red-flag answers</b>; scores NPRS, ODI, NDI and PSFS</div>
    <div class="c none"></div>
   </div>
   <div class="stage">
-   <div class="hd"><span class="num">3</span>Treat</div>
-   <div class="c" data-l="Patient">Talks with the clinician as usual: no typing, no screen between them</div>
-   <div class="c app" data-l="In MedRecord"><b>Records the session</b>, even with the screen locked and no internet</div>
+   <div class="hd"><span class="num">3</span>Record</div>
+   <div class="c" data-l="Patient">Hears the consent statement and agrees; then talks with the clinician as usual</div>
+   <div class="c app" data-l="In MedRecord"><b>One tap logs verbal consent</b> and starts recording. The patient can be chosen later</div>
    <div class="c none"></div>
   </div>
   <div class="stage">
    <div class="hd"><span class="num">4</span>Draft</div>
    <div class="c none"></div>
-   <div class="c app" data-l="In MedRecord">Transcribes and <b>drafts the SOAP note</b> or evaluation on the device; flags anything not said</div>
+   <div class="c app" data-l="In MedRecord">Transcribed on the device; <b>MedAI drafts the note</b> from the transcript, never the audio</div>
    <div class="c none"></div>
   </div>
   <div class="stage">
-   <div class="hd"><span class="num">5</span>Code</div>
+   <div class="hd"><span class="num">5</span>Review</div>
+   <div class="c none"></div>
+   <div class="c app" data-l="In MedRecord">Later, <b>Notes to finish</b> lines up the day's drafts; anything nobody said is flagged</div>
+   <div class="c none"></div>
+  </div>
+  <div class="stage">
+   <div class="hd"><span class="num">6</span>Code</div>
    <div class="c" data-l="Patient">Can be told what they will likely owe</div>
-   <div class="c app" data-l="In MedRecord">Maps treatment minutes to CPT codes; <b>the 8-minute rule sets units</b>; Medicare checks</div>
+   <div class="c app" data-l="In MedRecord">Minutes become CPT units by <b>the 8-minute rule</b>; Medicare checks</div>
    <div class="c none"></div>
   </div>
   <div class="stage">
-   <div class="hd"><span class="num">6</span>Sign</div>
+   <div class="hd"><span class="num">7</span>Sign</div>
    <div class="c none"></div>
-   <div class="c app" data-l="In MedRecord">Clinician reviews and signs; <b>the note locks</b> and the recording is deleted</div>
+   <div class="c app" data-l="In MedRecord">Sign, and <b>the next note opens</b>; the note locks and the recording is deleted</div>
    <div class="c none"></div>
   </div>
   <div class="stage">
-   <div class="hd"><span class="num">7</span>Hand off</div>
+   <div class="hd"><span class="num">8</span>Hand off</div>
    <div class="c none"></div>
    <div class="c app" data-l="In MedRecord">Copies the note into the EHR field by field, or shares <b>a billing packet</b></div>
    <div class="c" data-l="Practice system">EHR keeps the legal record; billing staff file the claim</div>
@@ -151,73 +157,85 @@ footer p{max-width:90ch}
 <main class="band" style="padding-top:0">
 <div class="wrap">
  <nav class="scroll" aria-label="Steps">
-  <a href="#schedule">1 Schedule</a><a href="#check-in">2 Check in</a><a href="#treat">3 Treat</a><a href="#draft">4 Draft</a><a href="#code">5 Code</a><a href="#sign">6 Sign</a><a href="#hand-off">7 Hand off</a><a href="#next-visit">8 Next visit</a><a href="#privacy">Privacy</a><a href="#fit">Your systems</a>
+  <a href="#schedule">1 Schedule</a><a href="#check-in">2 Check in</a><a href="#record">3 Record</a><a href="#draft">4 Draft</a><a href="#review">5 Review</a><a href="#code">6 Code</a><a href="#sign">7 Sign</a><a href="#hand-off">8 Hand off</a><a href="#next-visit">9 Next visit</a><a href="#privacy">Privacy</a><a href="#fit">Your systems</a>
  </nav>
  <p class="note" style="margin-top:0">Screens are from the app, showing its built-in fictional sample patients.</p>
 
  <section class="step" id="schedule">
   <div>
    <div class="kick"><span class="num">1</span>Schedule</div>
-   <h2>The day's visits are on one screen, and a course of care books in one step</h2>
-   <p>The clinician sees each patient's visits as a day, week or month calendar. Rows show the time and visit type, so it's clear who is due for an evaluation and who for a daily note.</p>
+   <h2>The practice's schedule comes in without retyping it</h2>
+   <p>The clinician sees the day's visits as a day, week or month calendar, and Home shows who is up next.</p>
    <ul class="pts">
+    <li><strong>Import from your practice system</strong>: a patient list or appointment report as a CSV file, a schedule your system publishes to iPhone Calendar, or a photo or screenshot of the day's list. Matches go to existing patients, and nothing is saved until the clinician reviews the import.</li>
     <li><strong>Repeating visits from the plan of care.</strong> "Twice a week for six weeks" becomes Monday and Thursday visits, listed date by date before anything is booked.</li>
     <li><strong>Move visits by dragging</strong>, in 15-minute steps or to another day, with Undo. Double-booking shows an overlap warning.</li>
-    <li><strong>For Medicare patients</strong>, the series form says how many visits fall after the plan's certification ends.</li>
-    <li><strong>Notes waiting for signature or hand-off</strong> sit under the day, so none slip through.</li>
    </ul>
   </div>
-  <div class="phone"><img src="shots/1-schedule.jpg" width="600" height="1298" alt="Schedule tab, day view: Maria Lopez initial evaluation at 9 AM and James Carter at 2 PM" loading="lazy"></div>
+  <div class="phone"><img src="shots/1-schedule.jpg" width="600" height="1304" alt="Schedule tab, day view, with the import menu open: from a CSV file, from iPhone Calendar, or from photos or screenshots" loading="lazy"></div>
  </section>
 
  <section class="step" id="check-in">
   <div>
    <div class="kick"><span class="num">2</span>Check in</div>
-   <h2>The patient fills in intake and consent before the session starts</h2>
+   <h2>The patient fills in intake before the session starts</h2>
    <p>Hand the patient the iPad in the waiting room. What they enter goes straight into the visit, so the clinician doesn't retype it.</p>
    <ul class="pts">
     <li><strong>Intake questionnaire:</strong> main concern, pain at its best and worst, health history and goals.</li>
     <li><strong>Red-flag screen:</strong> answers such as new bowel or bladder changes are flagged, prompting the clinician to screen further before treatment.</li>
     <li><strong>Outcome measures</strong> NPRS, ODI, NDI and PSFS, scored automatically and tracked from visit to visit.</li>
-    <li><strong>Consent to record</strong>, signed on screen or noted as verbal.</li>
    </ul>
   </div>
-  <div class="phone"><img src="shots/2-intake.jpg" width="600" height="1298" alt="Intake form: main concern, onset, pain at its best and worst" loading="lazy"></div>
+  <div class="phone"><img src="shots/2-intake.jpg" width="600" height="1304" alt="Intake form: main concern, onset, pain at its best and worst" loading="lazy"></div>
  </section>
 
- <section class="step" id="treat">
+ <section class="step" id="record">
   <div>
-   <div class="kick"><span class="num">3</span>Treat</div>
-   <h2>The clinician treats; the iPhone listens</h2>
-   <p>Start recording and put the phone down. The session is captured in full, so the clinician can face the patient instead of a keyboard.</p>
+   <div class="kick"><span class="num">3</span>Record</div>
+   <h2>One tap to record, then the clinician just treats</h2>
+   <p>Home shows the next booked patient with a Record button. The clinician reads the consent statement aloud; "Patient agreed. Start recording" logs verbal consent with the time and starts the recording. Then the phone goes down and the visit happens as usual.</p>
    <ul class="pts">
+    <li><strong>Record now, choose the patient later.</strong> A walk-in or an unbooked visit can be recorded straight away; it waits in Notes to finish, which suggests the booked visit it most likely belongs to.</li>
     <li><strong>Keeps recording with the screen locked</strong> or while switching to another app.</li>
-    <li><strong>No internet needed.</strong> The audio is stored encrypted on the device and never uploaded.</li>
-    <li><strong>Today's pain rating</strong> and last visit's plan are at hand during the session.</li>
+    <li><strong>No internet needed to record.</strong> The audio is stored encrypted on the device, transcribed there, and never uploaded.</li>
    </ul>
   </div>
-  <div class="phone"><img src="shots/3-record.jpg" width="600" height="1298" alt="Recording screen for Maria Lopez with consent recorded and a Start recording button" loading="lazy"></div>
+  <div class="phone"><img src="shots/3-record.jpg" width="600" height="1304" alt="Recording screen: New recording, choose the patient afterwards, consent recorded 10:19 AM, timer, Pause and Stop and save" loading="lazy"></div>
  </section>
 
  <section class="step" id="draft">
   <div>
    <div class="kick"><span class="num">4</span>Draft</div>
-   <h2>The note is written on the device, and anything not said is flagged</h2>
-   <p>After the session the recording is transcribed and turned into a draft: a SOAP daily note, or an initial evaluation with plan of care. Both run on the iPhone or iPad with Apple's on-device speech and language models.</p>
+   <h2>Transcribed on the phone, drafted by MedAI while the clinician keeps working</h2>
+   <p>As soon as a recording has a patient, it is transcribed on the device, then MedAI drafts the note: a SOAP treatment note, or an initial evaluation with plan of care. Drafts are ready by the time the clinician sits down to finish them.</p>
    <ul class="pts">
-    <li><strong>Timestamped transcript</strong> to check what was actually said.</li>
-    <li><strong>Draft built on what came before:</strong> intake answers, diagnoses and last visit's plan.</li>
-    <li><strong>A check against invented findings.</strong> Each factual sentence is compared with the transcript and intake. Sentences with numbers or findings nobody said are highlighted, and the note can't be signed until the clinician edits each one or marks it accurate.</li>
+    <li><strong>Speaker labels</strong> separate the clinician's and the patient's voices in the transcript, worked out on the device.</li>
+    <li><strong>Only text is sent.</strong> MedAI gets the transcript with the patient's name replaced, plus what a note needs (age, sex, diagnoses, the last visit's plan). Never the audio, date of birth or member ID.</li>
+    <li><strong>No signal?</strong> The draft waits and is made when the phone is back online. If a patient declines cloud drafting, a rough draft can be written on the device instead, on devices with Apple Intelligence.</li>
    </ul>
   </div>
-  <div class="phone"><img src="shots/4-draft.jpg" width="600" height="1298" alt="Drafted initial evaluation with 4 statements to review, unheard words highlighted" loading="lazy"></div>
+  <div class="phone"><img src="shots/4-draft.jpg" width="600" height="1304" alt="Notes to finish: Maria Lopez's initial evaluation, Drafting the note" loading="lazy"></div>
+ </section>
+
+ <section class="step" id="review">
+  <div>
+   <div class="kick"><span class="num">5</span>Review</div>
+   <h2>Finish the day's notes in one pass, with anything not said flagged</h2>
+   <p>Notes to finish lists every recording still open, by stage: needs a patient, processing, to finish, to sign. "Start with the oldest" opens the first, and each note opens on what's still needed. Changes save as you go, so a pass can stop at any point.</p>
+   <ul class="pts">
+    <li><strong>A check against invented findings.</strong> Each factual sentence is compared on the device with the transcript, intake and diagnoses. Words nobody said are highlighted, and the note can't be signed until the clinician edits each sentence or marks it accurate.</li>
+    <li><strong>Timestamped transcript</strong> to check what was actually said.</li>
+    <li><strong>Accuracy check:</strong> once the clinician has read the note against the visit, they mark it checked. The Notes tab shows which notes still need review.</li>
+   </ul>
+  </div>
+  <div class="phone"><img src="shots/5-review.jpg" width="600" height="1304" alt="Initial evaluation drafted by MedAI with 3 statements to review, unheard words highlighted, each with Mark as accurate" loading="lazy"></div>
  </section>
 
  <section class="step" id="code">
   <div>
-   <div class="kick"><span class="num">5</span>Code</div>
+   <div class="kick"><span class="num">6</span>Code</div>
    <h2>Minutes become codes and units by the rules, not by guesswork</h2>
-   <p>Treatments in the session come back with their minutes. MedRecord maps them to CPT codes and works out billable units; the clinician adjusts anything before signing.</p>
+   <p>Treatments in the session come with their minutes. MedRecord works out billable units from them; the clinician adjusts anything before signing.</p>
    <ul class="pts">
     <li><strong>CMS 8-minute rule</strong>, or per-service units where a payer uses them.</li>
     <li><strong>ICD-10 diagnoses</strong> and CPT/HCPCS codes from built-in catalogs.</li>
@@ -225,26 +243,26 @@ footer p{max-width:90ch}
     <li><strong>Medicare checks:</strong> KX modifier past the yearly therapy threshold, progress reports due every 10 treatment days, and plan-of-care certification deadlines.</li>
    </ul>
   </div>
-  <div class="phone"><img src="shots/5-code.jpg" width="600" height="1298" alt="Diagnoses and billing: ICD-10 codes and CPT 97140 and 97110 with minutes, units and fees" loading="lazy"></div>
+  <div class="phone"><img src="shots/6-code.jpg" width="600" height="1304" alt="Diagnoses and billing: ICD-10 codes, then CPT 97162, 97140 and 97110 with minutes, units and fees" loading="lazy"></div>
  </section>
 
  <section class="step" id="sign">
   <div>
-   <div class="kick"><span class="num">6</span>Sign</div>
-   <h2>Signing locks the note; corrections become dated addenda</h2>
-   <p>The clinician stays the author: nothing is final until they review the note and sign it.</p>
+   <div class="kick"><span class="num">7</span>Sign</div>
+   <h2>Sign, and the next note opens</h2>
+   <p>The clinician stays the author: nothing is final until they review the note and sign it. "Sign and next" signs this note and opens the next one in the pass.</p>
    <ul class="pts">
-    <li><strong>Locked after signing.</strong> Later changes are added as addenda, so the original stays intact.</li>
+    <li><strong>Locked after signing.</strong> Later changes are added as dated addenda, so the original stays intact.</li>
     <li><strong>The recording is deleted after signing</strong> by default, leaving the note and transcript.</li>
     <li><strong>Exports</strong> a visit-note PDF and a claim worksheet keyed to CMS-1500 boxes.</li>
    </ul>
   </div>
-  <div class="phone"><img src="shots/6-sign.jpg" width="600" height="1298" alt="Signed daily note with Add addendum, hand-off and export options" loading="lazy"></div>
+  <div class="phone"><img src="shots/7-sign.jpg" width="600" height="1304" alt="Sign this note? Signed notes are locked; the recording will be deleted. Sign as Sam Rivera, PT, DPT" loading="lazy"></div>
  </section>
 
  <section class="step" id="hand-off">
   <div>
-   <div class="kick"><span class="num">7</span>Hand off</div>
+   <div class="kick"><span class="num">8</span>Hand off</div>
    <h2>The signed note goes into the EHR your practice already uses</h2>
    <p>MedRecord doesn't replace your practice management system or EHR. It hands over what they need, and the record and the claim stay there.</p>
    <ul class="pts">
@@ -254,22 +272,22 @@ footer p{max-width:90ch}
     <li><strong>Less on the phone over time:</strong> optionally remove transcripts and note text 7, 30 or 90 days after hand-off.</li>
    </ul>
   </div>
-  <div class="phone"><img src="shots/7-handoff.jpg" width="600" height="1298" alt="Hand off screen with copy buttons for each part of the note" loading="lazy"></div>
+  <div class="phone"><img src="shots/8-handoff.jpg" width="600" height="1304" alt="Hand off screen with copy buttons for each part of the note" loading="lazy"></div>
  </section>
 
  <section class="step" id="next-visit">
   <div>
-   <div class="kick"><span class="num">8</span>Next visit</div>
+   <div class="kick"><span class="num">9</span>Next visit</div>
    <h2>Every follow-up starts from the last plan, with Medicare deadlines in view</h2>
    <p>The patient's page keeps the course of care in one place, so the next visit picks up where the last one ended.</p>
    <ul class="pts">
-    <li><strong>Outcome scores over time</strong>, such as a neck disability score falling from 48% to 28%.</li>
     <li><strong>Progress reports</strong> flagged when due, at least every 10 treatment days for Medicare patients.</li>
     <li><strong>Plan-of-care certification</strong> with a countdown to recertification.</li>
     <li><strong>KX threshold</strong> progress for the year, so the modifier is added on time.</li>
+    <li><strong>Outcome scores over time</strong>, such as a neck disability score falling from visit to visit.</li>
    </ul>
   </div>
-  <div class="phone"><img src="shots/8-next.jpg" width="600" height="1298" alt="Patient page: progress report due today, plan certified through Dec 29, NDI improved from 48% to 28%" loading="lazy"></div>
+  <div class="phone"><img src="shots/9-next.jpg" width="600" height="1304" alt="Patient page for James Carter: Medicare progress report due on today's visit, plan certified through Jan 5, recertify in 13 days" loading="lazy"></div>
  </section>
 
 </div>
@@ -277,13 +295,13 @@ footer p{max-width:90ch}
 
 <section class="band dark" id="privacy">
 <div class="wrap">
- <h2>Patient information stays on the clinician's device</h2>
- <p>MedRecord has no server and no account. Recording, transcription and drafting all happen on the iPhone or iPad.</p>
+ <h2>The audio stays on the device. Only the transcript text is sent to draft.</h2>
+ <p>Recording, transcription, speaker labels and the check for statements nobody said all run on the iPhone or iPad. To draft a note, MedAI receives the written transcript, never the recording.</p>
  <div class="facts">
   <div class="fact"><strong>Audio never leaves the device</strong>Speech is transcribed on the device, offline, and the recording is deleted after signing.</div>
-  <div class="fact"><strong>On-device drafting</strong>Notes are drafted by Apple's on-device language model. No patient text goes to an outside AI service.</div>
+  <div class="fact"><strong>Name removed before sending</strong>The patient's name is replaced in the transcript. Date of birth and member ID aren't sent. The patient hears what's sent before agreeing to be recorded.</div>
+  <div class="fact"><strong>Kept only until delivered</strong>The drafting service deletes each job once the draft is fetched, or when it expires.</div>
   <div class="fact"><strong>Locked and encrypted</strong>Face ID or passcode to open, iOS data protection at rest, and a privacy cover in the app switcher.</div>
-  <div class="fact"><strong>No data collected</strong>No analytics, no tracking, no sign-in. The practice decides what goes into its own systems.</div>
  </div>
 </div>
 </section>
@@ -294,11 +312,12 @@ footer p{max-width:90ch}
  <div class="split">
   <div><h3>MedRecord does</h3><ul>
    <li>Intake, red-flag screen, consent and outcome measures</li>
-   <li>Session recording and on-device transcription</li>
-   <li>SOAP notes, evaluations, plans of care, progress reports</li>
+   <li>Session recording, on-device transcription and speaker labels</li>
+   <li>Notes drafted by MedAI: SOAP notes, evaluations, plans of care, progress reports</li>
+   <li>A queue to finish the day's notes in one pass</li>
    <li>CPT and ICD-10 coding, 8-minute rule, fee schedules, patient cost estimates</li>
    <li>Medicare KX threshold, progress-report and certification tracking</li>
-   <li>The clinician's own calendar and repeating visits</li>
+   <li>The clinician's own calendar, filled from a file, Calendar or screenshot</li>
   </ul></div>
   <div><h3>Your practice system keeps</h3><ul>
    <li>The legal medical record</li>
@@ -306,14 +325,14 @@ footer p{max-width:90ch}
    <li>Eligibility checks and claim submission</li>
    <li>Payments and billing follow-up</li>
   </ul>
-  <p class="note">Today the hand-off is by copy and shared PDF, with no integration to set up. Importing the schedule from your system isn't available yet.</p></div>
+  <p class="note">The hand-off is by copy and shared PDF, with no integration to set up. Schedules come in by file, Calendar or screenshot.</p></div>
  </div>
 </div>
 </section>
 
 <footer class="band">
 <div class="wrap">
- <p><strong>Requirements:</strong> iPhone or iPad with iOS 26 or later. Note drafting needs a device that supports Apple Intelligence, with it turned on. One clinician per device.</p>
+ <p><strong>Requirements:</strong> iPhone or iPad with iOS 26 or later. Drafting with MedAI needs an internet connection and Sign in with Apple; recording and transcription work without either. One clinician per device.</p>
  <p>MedRecord is a documentation aid: the clinician reviews, edits and signs every note and code. CPT is a registered trademark of the American Medical Association. The claim worksheet is keyed to CMS-1500 boxes; it is not the official form or an electronic claim.</p>
  <p>Support and privacy policy: <a href="/medrecord/">MedRecord support</a> · <a href="/medrecord/privacy/">Privacy policy</a> · <a href="/">© 2026 Innovative 360</a></p>
 </div>
